@@ -1,0 +1,141 @@
+\documentclass[11pt, a4paper]{article}
+
+% --- 基础宏包 ---
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage[a4paper, top=1.8cm, bottom=1.8cm, left=1.8cm, right=1.8cm]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{graphicx}
+
+% --- 字体设置 ---
+\babelfont{rm}{Noto Sans}
+\babelfont{sf}{Noto Sans}
+
+% --- 颜色定义 ---
+\definecolor{darkblue}{HTML}{112B3C}   % 主标题色
+\definecolor{accentblue}{HTML}{205375} % 次级标题色
+\definecolor{dategrey}{HTML}{666666}   % 日期颜色
+\definecolor{linecolor}{HTML}{CDD7E1} % 分割线颜色
+
+% --- 标题样式自定义 ---
+\titleformat{\section}
+  {\large\bfseries\color{darkblue}}{}{0em}
+  {\MakeUppercase}[\color{linecolor}\titlerule]
+\titlespacing{\section}{0pt}{45pt}{12pt}
+
+% --- 自定义条目命令 ---
+\newcommand{\entrytitle}[3]{
+  \noindent{\large\bfseries\color{accentblue} #1} \hfill {\small\bfseries\color{dategrey} #2} \\
+  \noindent\textit{\color{darkblue} #3} \\
+  \vspace{4pt}
+}
+
+% 板块内部词条间距
+\newcommand{\entrysep}{\vspace{12pt}}
+
+% --- 正文开始 ---
+\begin{document}
+
+\pagestyle{empty}
+
+% --- 头部设计 ---
+\noindent
+\begin{minipage}[b]{0.75\textwidth}
+    {\Huge \bfseries \color{darkblue} LU JUNCHENG} \\
+    \vspace{15pt}
+    \small \color{darkblue}
+    \renewcommand{\arraystretch}{1.4}
+    \begin{tabular}{@{}l}
+        Phone Number: 62920612 \\
+        Email Address: \href{mailto:1155241914@link.cuhk.edu.hk}{1155241914@link.cuhk.edu.hk} \\
+        Portfolio: \href{https://jason-portfolio19999.netlify.app}{jason-portfolio19999.netlify.app}
+    \end{tabular}
+\end{minipage}%
+\begin{minipage}[b]{0.25\textwidth}
+    \flushright
+    % --- 智能照片逻辑 ---
+    % 如果检测到本地有 zhiyezhao.jpg，则显示照片；否则显示占位框。
+    \IfFileExists{zhiyezhao.jpg}{%
+        \includegraphics[width=2.6cm]{zhiyezhao.jpg}%
+    }{%
+        \framebox{\parbox[c][3.5cm][c]{2.6cm}{\centering \textbf{PHOTO} \\ \vspace{2pt} \footnotesize \textit{zhiyezhao.jpg}}}%
+    }
+\end{minipage}
+
+\vspace{10pt}
+
+% --- EDUCATION ---
+\section{EDUCATION}
+
+\entrytitle{The Chinese University of Hong Kong}{2025.09 -- 2026.11}{Journalism, School of Journalism and Communication}
+\begin{itemize}[leftmargin=1.5em, nosep]
+    \item Relevant Coursework: Infographics and Data Visualization, Applied Communication Research, Financial Reporting and Writing.
+\end{itemize}
+
+\entrysep
+
+\entrytitle{Communication University of China}{2021.09 -- 2025.06}{Communication, Faculty of International Media}
+\begin{itemize}[leftmargin=1.5em, nosep]
+    \item Relevant Coursework: Python Programming and Data Analysis, Elementary Statistics, Financial News Reporting.
+\end{itemize}
+
+
+% --- PROFESSIONAL EXPERIENCE ---
+\section{PROFESSIONAL EXPERIENCE}
+
+\entrytitle{Southern Weekly | Intern Journalist (Feature)}{2023.12 -- 2024.06}{}
+\vspace{-1.5em}
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, topsep=3pt]
+    \item \textbf{Evidence-Based Investigation:} Investigated Beijing’s 30-year "flying catkin" management; Identified the "implementation gap" by cross-referencing three decades of historical news reports, public budget disclosures, and new tree species inventory data.
+    \item \textbf{Information Synthesis:} Processed and audited fragmented datasets, including tree population fluctuations, government spending patterns, and official propaganda narrative shift to identify non-technical bottlenecks in policy execution.
+    \item \textbf{Stakeholder Interviewing:} Navigated complex perspectives by interviewing a diverse group of stakeholders, including government officials, academic experts, and tree nursery owners, to uncover the underlying administrative and political barriers to technical success.
+    \item \textbf{Communication Effect:} Authored a front-page feature that turned complex administrative and scientific issues into a high-impact narrative, reaching 100,000+ views on WeChat.
+\end{itemize}
+
+\entrysep
+
+\entrytitle{Caijing Magazine | Intern Journalist (Healthcare \& Pharma)}{2023.02 -- 2023.06}{}
+\vspace{-1.5em}
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, topsep=3pt]
+    \item \textbf{Market Intelligence \& Monitoring:} Tracked real-time developments in the healthcare and pharmaceutical sectors, maintaining a sharp focus on policy shifts and corporate announcements.
+    \item \textbf{Information Synthesis:} Processed high-frequency industry news to identify key "need-to-know" insights.
+\end{itemize}
+
+\entrysep
+
+\entrytitle{Microsee (Independent Student Media) | Editor-in-Chief}{2024 -- 2025}{}
+\vspace{-1.5em}
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, topsep=3pt]
+    \item \textbf{Leadership:} Recruited an editorial team via networking; Digitized and standardized team workflows using Lark; fostered team culture and cohesion.
+    \item \textbf{Narrative Transformation:} Replaced dry, legalistic reporting with compelling, human-centric features to broaden audience appeal.
+    \item \textbf{Strategic Turnaround:} Revitalized a low-engagement outlet by engineering a content pivot that delivered 43k+ views, surpassing the platform’s total historical engagement metrics.
+\end{itemize}
+
+
+% --- SELECTED PROJECTS ---
+\section{SELECTED PROJECTS}
+
+\entrytitle{Data Analysis \& Visualization: Hong Kong ESLS Impact Study}{[2025.11]}{}
+\vspace{-1.5em}
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+    \item \textbf{Data Processing:} Sourced and cleaned public sector datasets regarding the Enhanced Supplementary Labour Scheme (ESLS).
+    \item \textbf{Digital Tool Mastery:} Utilized Flourish to design interactive charts, transforming static government statistics into a dynamic visual narrative to enhance audience understanding.
+    \item \textbf{Critical Thinking:} Evaluated the balance between addressing manpower shortages and protecting local labor interests, providing a data-backed perspective on a highly controversial policy.
+\end{itemize}
+
+
+% --- SKILLS & ADDITIONAL INFORMATION ---
+\section{SKILLS \& ADDITIONAL INFORMATION}
+
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt, label={}]
+    \item \textbf{Analytical Skills:} Root Cause Analysis, Evidence-based Research, Fact-checking \& Cross-verification, Market Intelligence.
+    \item \textbf{Digital \& AI Tools:} Data Visualization, Advanced MS Excel, Data Cleaning, Basic Python, Prompt Engineering, Ethical AI Utilization.
+    \item \textbf{Communication:} Stakeholder Interviewing, Concept Simplification, Storytelling Skills.
+    \item \textbf{Languages:} \textbf{English} (IELTS 7.5, Speaking 7.0), native fluency in \textbf{Cantonese} and \textbf{Mandarin}.
+\end{itemize}
+
+\end{document}

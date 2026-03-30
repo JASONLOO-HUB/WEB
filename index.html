@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="doc-title">LU Juncheng · Portfolio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '"Noto Sans SC"', '"Noto Sans TC"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        serif: ['"Noto Serif SC"', 'Georgia', 'serif'],
+                        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+                    },
+                    colors: {
+                        /* 层次：页面 canvas → 分区 wash → 组件 elevated（参考 Anthropic：暖灰叠色，少用硬边线） */
+                        ink: { DEFAULT: '#141413', muted: '#2a2826' },
+                        canvas: '#f7f3f0',
+                        wash: '#f0ebe5',
+                        surface: '#ebe6e0',
+                        elevated: '#e6dfd6',
+                        sea: { DEFAULT: '#b4532a', light: '#c45c3a' },
+                        mist: '#dcd6ce',
+                        paper: '#f5f0ea',
+                        cream: '#f7f3f0',
+                        slate: {
+                            50: '#fbfbfd',
+                            100: '#f5f5f7',
+                            200: '#e5e7eb',
+                            300: '#d2d2d7',
+                            400: '#86868b',
+                            800: '#1d1d1f',
+                            900: '#1d1d1f',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --ink: #141413;
+            --sea: #b4532a;
+            --mist: #dcd6ce;
+            --canvas: #f7f3f0;
+            --elevated: #e6dfd6;
+            --hairline: rgba(20, 20, 19, 0.07);
+        }
+
+        .nav-glass {
+            background: rgba(247, 243, 240, 0.82);
+            backdrop-filter: blur(20px) saturate(1.15);
+            -webkit-backdrop-filter: blur(20px) saturate(1.15);
+            border-bottom: 1px solid var(--hairline);
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 8px 40px rgba(20, 20, 19, 0.05);
+        }
+
+        /* 板块标题：简历式大写 + 细线 */
+        .section-label {
+            letter-spacing: 0.28em;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            color: var(--sea);
+            text-transform: uppercase;
+        }
+        .section-label::after {
+            content: '';
+            display: block;
+            width: 100%;
+            max-width: 4rem;
+            height: 2px;
+            background: var(--hairline);
+            margin-top: 1rem;
+        }
+        .section-label.center::after {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .section-label.on-dark {
+            color: rgba(212, 132, 98, 0.88);
+        }
+        .section-label.on-dark::after {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .ai-card {
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease, border-color 0.35s ease;
+            cursor: pointer;
+            border-radius: 1.25rem;
+            overflow: hidden;
+            position: relative;
+            background: var(--elevated);
+            border: 1px solid rgba(255, 255, 255, 0.42);
+            box-shadow: 0 2px 24px rgba(20, 20, 19, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+        }
+        .ai-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 22px 48px -16px rgba(20, 20, 19, 0.12);
+            border-color: rgba(180, 83, 42, 0.22);
+        }
+        .ai-card-header {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, transparent 100%);
+            border-bottom: 1px solid var(--hairline);
+        }
+        .ai-card-icon-wrap {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: var(--canvas);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.75);
+            color: var(--ink);
+        }
+        .ai-card-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: rgba(247, 243, 240, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--sea);
+        }
+        .ai-card-tag-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+        .ai-card-mindweave .ai-card-tag-dot {
+            background: #5b4d96;
+        }
+        .ai-card-workflow .ai-card-tag-dot {
+            background: var(--sea);
+        }
+        .ai-card-blogwriter .ai-card-tag-dot {
+            background: #0f766e;
+        }
+        .ai-card-competitor .ai-card-tag-dot {
+            background: #1d4ed8;
+        }
+        .ai-card-arrow {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--canvas);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--sea);
+            transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .ai-card:hover .ai-card-arrow {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: #fff;
+            transform: translateX(4px);
+        }
+
+        /* 详情切换状态 */
+        .detail-active #ailab-grid { display: none; }
+        .detail-active #ailab-detail { display: flex; }
+
+        .sidebar-nav {
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(20, 20, 19, 0.06);
+        }
+
+        /* 报道作品 / 实习卡片：比分区底色略深的暖灰块，靠色差分层 */
+        .report-card {
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease, border-color 0.35s ease;
+            background: var(--elevated);
+            border: 1px solid rgba(255, 255, 255, 0.42);
+            box-shadow: 0 2px 28px rgba(20, 20, 19, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.52);
+        }
+        .report-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 24px 56px -16px rgba(20, 20, 19, 0.12);
+            border-color: rgba(180, 83, 42, 0.2);
+        }
+
+        .layer-card {
+            background: var(--elevated);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 2px 24px rgba(20, 20, 19, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.48);
+            transition: box-shadow 0.45s ease, border-color 0.35s ease, transform 0.45s ease;
+        }
+        .layer-card:hover {
+            box-shadow: 0 20px 50px -20px rgba(20, 20, 19, 0.12);
+            border-color: rgba(180, 83, 42, 0.16);
+        }
+
+        .skill-pill {
+            background: var(--elevated);
+            color: rgba(20, 20, 19, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.42);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        }
+        .skill-pill:hover {
+            border-color: rgba(180, 83, 42, 0.28);
+        }
+
+        /* 详情页内容区切换过渡 */
+        .detail-content-inner {
+            transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .detail-content-inner.detail-switching {
+            opacity: 0;
+        }
+        .detail-left-col.detail-layout-workflow { width: 22%; }
+        .detail-right-col.detail-layout-workflow { width: 78%; }
+        .detail-left-col.detail-layout-mindweave { width: 65%; }
+        .detail-right-col.detail-layout-mindweave { width: 35%; }
+        .detail-left-col.detail-layout-blogwriter { width: 65%; }
+        .detail-right-col.detail-layout-blogwriter { width: 35%; }
+        @media (max-width: 1023px) {
+            .detail-left-col.detail-layout-workflow,
+            .detail-left-col.detail-layout-mindweave,
+            .detail-left-col.detail-layout-blogwriter { width: 100%; }
+            .detail-right-col.detail-layout-workflow,
+            .detail-right-col.detail-layout-mindweave,
+            .detail-right-col.detail-layout-blogwriter { width: 100%; }
+        }
+
+        /* 详情右栏：正文区不整体滚动，长文收入折叠块 */
+        #detail-desc-outer {
+            min-height: 0;
+        }
+
+        /* Blog Writer / 详情正文：分段与呼吸感 */
+        .detail-prose {
+            font-size: 0.9375rem;
+            line-height: 1.78;
+            color: rgba(20, 20, 19, 0.78);
+            letter-spacing: 0.01em;
+        }
+        .detail-prose .detail-prose-lead {
+            font-size: 1.02rem;
+            line-height: 1.88;
+            color: rgba(20, 20, 19, 0.88);
+            font-weight: 500;
+        }
+        .detail-prose .detail-prose-lead.detail-prose-p {
+            margin-bottom: 1.2rem;
+        }
+        .detail-prose .detail-prose-section {
+            margin-top: 1.75rem;
+        }
+        .detail-prose .detail-prose-section:first-of-type {
+            margin-top: 0;
+        }
+        .detail-prose .detail-prose-label {
+            font-size: 0.625rem;
+            font-weight: 700;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: rgba(180, 83, 42, 0.72);
+            margin-bottom: 0.65rem;
+        }
+        .detail-prose .detail-collapse-body .detail-prose-label:not(:first-child) {
+            margin-top: 1.25rem;
+        }
+        .detail-prose .detail-prose-p {
+            margin: 0 0 1.05rem 0;
+        }
+        .detail-prose .detail-prose-p:last-child {
+            margin-bottom: 0;
+        }
+        .detail-prose ul.detail-prose-list {
+            margin: 0.35rem 0 0;
+            padding-left: 1.15rem;
+            list-style: disc;
+        }
+        .detail-prose ul.detail-prose-list li {
+            margin-bottom: 0.5rem;
+            padding-left: 0.25rem;
+        }
+        .detail-prose ul.detail-prose-list li:last-child {
+            margin-bottom: 0;
+        }
+        .detail-prose .detail-prose-meta {
+            margin-top: 0.75rem;
+            padding: 0.85rem 1rem;
+            border-radius: 0.75rem;
+            background: rgba(250, 248, 245, 0.95);
+            border: 1px solid rgba(232, 228, 220, 0.95);
+        }
+        .detail-prose .detail-prose-meta code {
+            font-size: 0.8125rem;
+        }
+        .detail-prose code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            padding: 0.12em 0.4em;
+            border-radius: 0.25rem;
+            background: rgba(250, 248, 245, 1);
+            border: 1px solid rgba(232, 228, 220, 0.9);
+            color: rgba(20, 20, 19, 0.85);
+        }
+        .detail-prose .detail-prose-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        .detail-prose .detail-prose-pill {
+            font-size: 0.6875rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            padding: 0.35rem 0.65rem;
+            border-radius: 9999px;
+            background: #fff;
+            border: 1px solid rgba(232, 228, 220, 0.95);
+            color: rgba(20, 20, 19, 0.65);
+        }
+
+        /* 右栏：折叠块（<details>） */
+        .detail-prose .detail-collapse {
+            margin-top: 0.875rem;
+            border-radius: 0.875rem;
+            border: 1px solid rgba(232, 228, 220, 0.95);
+            background: rgba(255, 255, 255, 0.96);
+            box-shadow: 0 1px 0 rgba(20, 20, 19, 0.03);
+            overflow: hidden;
+        }
+        .detail-prose .detail-collapse:first-of-type {
+            margin-top: 1.35rem;
+        }
+        .detail-prose .detail-collapse > summary {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.95rem 1.05rem;
+            cursor: pointer;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: rgba(20, 20, 19, 0.88);
+            background: rgba(250, 248, 245, 0.55);
+            transition: background 0.2s ease;
+        }
+        .detail-prose .detail-collapse > summary::-webkit-details-marker {
+            display: none;
+        }
+        .detail-prose .detail-collapse[open] > summary {
+            background: rgba(250, 248, 245, 0.95);
+            border-bottom: 1px solid rgba(232, 228, 220, 0.85);
+        }
+        .detail-prose .detail-collapse-icon {
+            flex-shrink: 0;
+            display: inline-flex;
+            transition: transform 0.22s ease;
+        }
+        .detail-prose .detail-collapse[open] .detail-collapse-icon {
+            transform: rotate(180deg);
+        }
+        .detail-prose .detail-collapse-body {
+            padding: 1rem 1.05rem 1.15rem;
+            font-size: 0.875rem;
+            line-height: 1.78;
+            color: rgba(20, 20, 19, 0.74);
+            letter-spacing: 0.01em;
+        }
+        .detail-prose .detail-collapse-body .detail-prose-p {
+            margin-bottom: 0.85rem;
+        }
+        .detail-prose .detail-collapse-body .detail-prose-p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 左栏示意（panel）：不整栏滚动，用折叠承载长内容 */
+        .detail-panel-media {
+            aspect-ratio: auto !important;
+            max-height: none;
+            overflow: visible;
+            align-self: center;
+        }
+
+        /* 左栏竞品时间轴：每条为独立折叠 */
+        .competitor-timeline details {
+            margin-top: 0.65rem;
+            border-radius: 0.75rem;
+            border: 1px solid rgba(232, 228, 220, 0.95);
+            background: rgba(255, 255, 255, 0.92);
+            overflow: hidden;
+        }
+        .competitor-timeline details:first-child {
+            margin-top: 0;
+        }
+        .competitor-timeline summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 0.65rem 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            color: rgba(20, 20, 19, 0.9);
+        }
+        .competitor-timeline summary::-webkit-details-marker {
+            display: none;
+        }
+        .competitor-timeline .competitor-timeline-chev {
+            flex-shrink: 0;
+            font-size: 0.6rem;
+            color: rgba(180, 83, 42, 0.45);
+            transition: transform 0.2s ease;
+        }
+        .competitor-timeline details[open] .competitor-timeline-chev {
+            transform: rotate(180deg);
+        }
+        .competitor-timeline .competitor-timeline-inner {
+            padding: 0 0.75rem 0.75rem;
+        }
+
+        /* 迷宫：通道深灰、墙黑、已访问浅灰、解法紫 */
+        .maze-cell {
+            width: 100%;
+            height: 100%;
+            transition: background-color 0.12s ease-out;
+        }
+        .maze-cell.wall { background-color: var(--ink); }
+        .maze-cell.passage { background-color: #7d7268; }
+        .maze-cell.visited { background-color: #c9c2b8; }
+        .maze-cell.path { background-color: var(--sea); }
+
+        html[lang="zh-Hant"] body {
+            font-family: 'Inter', 'Noto Sans TC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        ::selection { background: var(--ink); color: #fff; }
+
+        /* 滚动提示动画 */
+        .scroll-hint {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            color: rgba(20, 20, 19, 0.28);
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        .hero-gradient {
+            background:
+                radial-gradient(110% 75% at 92% 6%, rgba(180, 83, 42, 0.07) 0%, transparent 54%),
+                radial-gradient(85% 65% at 4% 88%, rgba(20, 20, 19, 0.04) 0%, transparent 52%),
+                linear-gradient(180deg, #f7f3f0 0%, #f2ebe5 100%);
+        }
+
+        .detail-media-wrap {
+            position: relative;
+            z-index: 0;
+        }
+        .detail-carousel-nav {
+            position: absolute;
+            z-index: 30;
+            pointer-events: auto;
+        }
+
+        /* Competitor Monitor 详情左栏：时间轴节点（与仓库 Dashboard 示意一致） */
+        .competitor-node-dot {
+            background-color: #0d9488;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .scroll-hint { animation: none; }
+            .ai-card, .report-card { transition-duration: 0.01ms !important; }
+            .ai-card:hover, .report-card:hover { transform: none; }
+        }
+    </style>
+</head>
+<body class="antialiased bg-canvas text-ink font-sans">
+
+    <nav class="fixed w-full top-0 z-50 nav-glass" aria-label="主导航" id="site-nav">
+        <div class="max-w-[90rem] mx-auto px-6 sm:px-8 lg:px-12">
+            <div class="flex items-center justify-between h-16 md:h-[4.5rem]">
+                <a href="#" class="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-sea/40 rounded-full pr-2" onclick="goToPage(0); return false;">
+                    <div class="w-9 h-9 rounded-full bg-ink flex items-center justify-center text-white font-serif font-semibold text-sm ring-2 ring-mist/80">卢</div>
+                    <span class="text-ink font-semibold tracking-wide text-sm" data-i18n="meta.brand">卢俊成</span>
+                </a>
+                <div class="hidden md:flex items-center gap-9">
+                    <a href="#" class="text-[15px] font-medium text-ink/60 hover:text-ink transition-colors" onclick="goToPage(0); return false;" data-i18n="nav.home">主页</a>
+                    <a href="#ailab" class="text-[15px] font-medium text-ink/60 hover:text-ink transition-colors" onclick="goToPage(1); return false;" data-i18n="nav.ailab">AI 实验室</a>
+                    <a href="#skills" class="text-[15px] font-medium text-ink/60 hover:text-ink transition-colors" onclick="goToPage(2); return false;" data-i18n="nav.skills">专业技能</a>
+                    <a href="#projects" class="text-[15px] font-medium text-ink/60 hover:text-ink transition-colors" onclick="goToPage(3); return false;" data-i18n="nav.projects">报道作品</a>
+                    <a href="#experience" class="text-[15px] font-medium text-ink/60 hover:text-ink transition-colors" onclick="goToPage(4); return false;" data-i18n="nav.experience">实习经历</a>
+                </div>
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <div class="flex items-center rounded-full border border-ink/[0.08] bg-white/60 p-0.5 shadow-sm" role="group" aria-label="语言">
+                        <button type="button" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wide transition-colors text-ink/45 hover:text-ink/80" data-set-lang="zh-CN" aria-pressed="false">简</button>
+                        <button type="button" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wide transition-colors text-ink/45 hover:text-ink/80" data-set-lang="zh-TW" aria-pressed="false">繁</button>
+                        <button type="button" class="lang-btn px-2 sm:px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-bold tracking-wide transition-colors bg-ink text-white shadow-sm" data-set-lang="en" aria-pressed="true">EN</button>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center justify-center px-4 sm:px-5 py-2 sm:py-2.5 text-[10px] sm:text-[11px] font-bold text-white bg-ink rounded-full hover:bg-ink/90 transition-colors uppercase tracking-[0.15em] sm:tracking-[0.2em]" onclick="goToPage(5); return false;" data-i18n="nav.contact">联系我</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero" class="relative min-h-screen flex items-center justify-center hero-gradient px-6 sm:px-8 pt-24 pb-16">
+        <div class="max-w-6xl w-full flex flex-col md:flex-row items-center justify-center gap-14 md:gap-24">
+            <div class="w-56 sm:w-64 md:w-[20rem] shrink-0 order-2 md:order-1">
+                <div class="aspect-[3/4] rounded-[1.75rem] overflow-hidden bg-mist/40 shadow-[0_32px_64px_-24px_rgba(20,20,19,0.22)] ring-1 ring-mist relative">
+                    <img src="Gemini_Generated_Image_k5avwnk5avwnk5av.png" alt="卢俊成" data-i18n-alt="meta.brand" class="w-full h-full object-cover" width="800" height="1000" loading="eager">
+                    <div class="absolute inset-0 bg-gradient-to-t from-ink/10 via-transparent to-white/10 pointer-events-none"></div>
+                </div>
+            </div>
+            <div class="flex flex-col text-center md:text-left animate-fade-in order-1 md:order-2 max-w-xl">
+                <p class="section-label mb-6 md:mb-8">Portfolio</p>
+                <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold text-ink mb-8 md:mb-10 tracking-tight leading-[1.05]" data-i18n="meta.brand">卢俊成</h1>
+                <p class="text-sea/85 text-base md:text-lg font-medium leading-relaxed mb-8 md:mb-10 text-center md:text-left md:border-l-2 md:border-mist md:pl-6" data-i18n="hero.tagline">新闻 · 非虚构 · 数据叙事 · AI 产品</p>
+                <div class="space-y-8 text-left w-full">
+                    <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8 border-b border-mist/80 pb-6">
+                        <span class="text-xs font-mono text-sea/60 tabular-nums shrink-0">2025 — 2026</span>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-bold text-sea" data-i18n="hero.edu1_school">香港中文大学</h3>
+                            <p class="text-ink/70 font-medium mt-0.5" data-i18n="hero.edu1_major">新闻学</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-8 pb-2">
+                        <span class="text-xs font-mono text-sea/60 tabular-nums shrink-0">2021 — 2025</span>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-bold text-sea" data-i18n="hero.edu2_school">中国传媒大学</h3>
+                            <p class="text-ink/70 font-medium mt-0.5" data-i18n="hero.edu2_major">传播学</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-hint text-sea/40" aria-hidden="true">
+            <i class="fas fa-chevron-down text-lg"></i>
+        </div>
+    </section>
+
+    <section id="ailab" class="py-28 md:py-36 px-6 sm:px-8 lg:px-12 bg-wash border-t border-white/60">
+        <div class="max-w-[80rem] mx-auto">
+            <div id="ailab-header" class="mb-16 md:mb-24 transition-opacity duration-500">
+                <p class="section-label mb-5">AI Lab</p>
+                <h2 class="font-serif text-3xl md:text-[2.75rem] font-semibold text-ink mb-6 tracking-tight" data-i18n="ailab.title">AI 实验室</h2>
+                <p class="text-lg md:text-xl text-sea/75 font-medium max-w-2xl leading-relaxed" data-i18n="ailab.subtitle">解决真实的痛点，让智能体成为可以落地的生产力。</p>
+            </div>
+
+            <!-- 网格视图 -->
+            <div id="ailab-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 项目 1: Mindweave -->
+                <div onclick="openProject('mindweave')" class="group ai-card ai-card-mindweave flex flex-col h-[420px]">
+                    <!-- 头部区域：图标+标题 -->
+                    <div class="ai-card-header p-6 pb-5">
+                        <div class="flex items-start gap-4">
+                            <div class="ai-card-icon-wrap flex-shrink-0">
+                                <i class="fas fa-brain text-xl"></i>
+                            </div>
+                            <div class="flex-1 min-w-0 pt-1">
+                                <h3 class="text-2xl font-bold text-ink tracking-tight mb-2 font-serif">Mindweave</h3>
+                                <div class="ai-card-tag">
+                                    <span class="ai-card-tag-dot"></span>
+                                    <span data-i18n="card.mindweave.tag">AI Chatbot 开发</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 内容区域：简介 -->
+                    <div class="flex-1 p-6 pt-5 flex flex-col">
+                        <div class="flex-1">
+                            <p class="text-[15px] leading-7 text-ink font-semibold" data-i18n="card.mindweave.lead">
+                                你和AI 的对话历史是一种重要的资产。但这份资产从未真正属于你...
+                            </p>
+                            <p class="text-[14px] leading-7 text-sea/55 mt-4" data-i18n="card.mindweave.sub">
+                                Mindweave 想改变这一点。
+                            </p>
+                        </div>
+                        
+                        <!-- 底部：技术标签 + 箭头 -->
+                        <div class="flex items-center justify-between pt-5 border-t border-ink/[0.07] mt-4">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 bg-canvas/90 rounded-lg text-xs font-medium text-sea border border-white/45" data-i18n="card.mindweave.pill1">双窗交互</span>
+                                <span class="px-3 py-1.5 bg-canvas/90 rounded-lg text-xs font-medium text-sea border border-white/45" data-i18n="card.mindweave.pill2">上下文管理</span>
+                            </div>
+                            <div class="ai-card-arrow">
+                                <i class="fas fa-arrow-right text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 项目 2: 提示词工程 -->
+                <div onclick="openProject('workflow')" class="group ai-card ai-card-workflow flex flex-col h-[420px]">
+                    <!-- 头部区域：图标+标题 -->
+                    <div class="ai-card-header p-6 pb-5">
+                        <div class="flex items-start gap-4">
+                            <div class="ai-card-icon-wrap flex-shrink-0">
+                                <i class="fas fa-terminal text-xl"></i>
+                            </div>
+                            <div class="flex-1 min-w-0 pt-1">
+                                <h3 class="text-2xl font-bold text-ink tracking-tight mb-2 font-serif" data-i18n="card.workflow.title">长对话总结工作流</h3>
+                                <div class="ai-card-tag">
+                                    <span class="ai-card-tag-dot"></span>
+                                    <span data-i18n="card.workflow.tag">提示词工程</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 内容区域：简介 -->
+                    <div class="flex-1 p-6 pt-5 flex flex-col">
+                        <div class="flex-1">
+                            <p class="text-[15px] leading-7 text-ink font-semibold" data-i18n="card.workflow.lead">
+                                长篇对话中，AI常常混淆"讨论过程"和"最终结论"。向你介绍一套基于时序索引的审计工作流，让AI能够精准识别多轮对话中的关键节点，输出结构清晰的总结报告。
+                            </p>
+                            <p class="text-[14px] leading-7 text-sea/55 mt-4" data-i18n="card.workflow.sub">
+                                我想让AI甚至能够梳理一次歇斯底里的争吵。
+                            </p>
+                        </div>
+                        
+                        <!-- 底部：技术标签 + 箭头 -->
+                        <div class="flex items-center justify-between pt-5 border-t border-ink/[0.07] mt-4">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 bg-canvas/90 rounded-lg text-xs font-medium text-sea border border-white/45">CoT</span>
+                                <span class="px-3 py-1.5 bg-canvas/90 rounded-lg text-xs font-medium text-sea border border-white/45">Few-shot</span>
+                            </div>
+                            <div class="ai-card-arrow">
+                                <i class="fas fa-arrow-right text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 项目 3: Blog Writer Skill -->
+                <div onclick="openProject('blogwriter')" class="group ai-card ai-card-blogwriter flex flex-col h-[420px]">
+                    <div class="ai-card-header p-6 pb-5">
+                        <div class="flex items-start gap-4">
+                            <div class="ai-card-icon-wrap flex-shrink-0">
+                                <i class="fas fa-pen-nib text-xl"></i>
+                            </div>
+                            <div class="flex-1 min-w-0 pt-1">
+                                <h3 class="text-2xl font-bold text-ink tracking-tight mb-2 font-serif">Blog Writer</h3>
+                                <div class="ai-card-tag">
+                                    <span class="ai-card-tag-dot"></span>
+                                    <span>Cursor Agent Skill</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-1 p-6 pt-5 flex flex-col">
+                        <div class="flex-1">
+                            <p class="text-[15px] leading-7 text-ink font-semibold" data-i18n="card.blogwriter.lead">
+                                独立开发者擅长写代码，却常为「发版宣传、技术博客」对着空白文档发愁。Blog Writer 在 IDE 内读取真实 README、git 历史与代码片段，按模板产出有据可查的文章，而不是臆造的营销话术。
+                            </p>
+                            <p class="text-[14px] leading-7 text-sea/55 mt-4" data-i18n="card.blogwriter.sub">
+                                三种文体 × 三种风格；强制会话 worklog 串联上下文，与 SEO 元信息、封面图提示词一并交付。
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-5 border-t border-ink/[0.07] mt-4">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 bg-canvas/90 rounded-lg text-xs font-medium text-sea border border-white/45" data-i18n="card.blogwriter.pill1">上下文抽取</span>
+                                <span class="px-3 py-1.5 bg-canvas/90 rounded-lg text-xs font-medium text-sea border border-white/45">Worklog</span>
+                            </div>
+                            <div class="ai-card-arrow">
+                                <i class="fas fa-arrow-right text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 项目 4: Competitor Monitor -->
+                <div onclick="openProject('competitor')" class="group ai-card ai-card-competitor flex flex-col h-[420px]">
+                    <div class="ai-card-header p-6 pb-5">
+                        <div class="flex items-start gap-4">
+                            <div class="ai-card-icon-wrap flex-shrink-0">
+                                <i class="fas fa-chart-line text-xl"></i>
+                            </div>
+                            <div class="flex-1 min-w-0 pt-1">
+                                <h3 class="text-2xl font-bold text-ink tracking-tight mb-2 font-serif">Competitor Monitor</h3>
+                                <div class="ai-card-tag">
+                                    <span class="ai-card-tag-dot"></span>
+                                    <span data-i18n="card.competitor.tag">Python · 竞品情报</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-1 p-6 pt-5 flex flex-col">
+                        <div class="flex-1">
+                            <p class="text-[15px] leading-7 text-ink font-semibold" data-i18n="card.competitor.lead">
+                                监控竞品在 X 与官方博客的公开动态，用纵向时间轴串联功能发布节点；自动区分功能更新、PR 与一般内容，并可选飞书 Webhook 推送。
+                            </p>
+                            <p class="text-[14px] leading-7 text-sea/55 mt-4" data-i18n="card.competitor.sub">
+                                面向 Build in Public：把宣发节奏放在时间维度上读。
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-5 border-t border-ink/[0.07] mt-4">
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1.5 bg-canvas/90 rounded-lg text-xs font-medium text-sea border border-white/45" data-i18n="card.competitor.pill1">时间轴 Dashboard</span>
+                                <span class="px-3 py-1.5 bg-canvas/90 rounded-lg text-xs font-medium text-sea border border-white/45">agent-browser</span>
+                            </div>
+                            <div class="ai-card-arrow">
+                                <i class="fas fa-arrow-right text-xs"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 详情视图 (左图右文) -->
+            <div id="ailab-detail" class="hidden flex-col md:flex-row gap-10 animate-fade-in relative min-h-[650px]">
+                <!-- 侧导航 -->
+                <div class="sidebar-nav w-16 md:w-20 rounded-[2rem] flex flex-col items-center py-10 gap-8 shrink-0 h-fit sticky top-24">
+                    <button type="button" onclick="closeProject()" class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-white transition-all text-sea/50 hover:text-ink" aria-label="关闭详情">
+                        <i class="fas fa-times text-sm"></i>
+                    </button>
+                    <div class="w-8 h-px bg-mist"></div>
+                    <button type="button" id="nav-mindweave" onclick="switchProject('mindweave')" class="nav-icon w-12 h-12 rounded-2xl flex items-center justify-center transition-all bg-ink text-white shadow-lg ring-1 ring-mist/50" aria-label="Mindweave 项目">
+                        <i class="fas fa-brain"></i>
+                    </button>
+                    <button type="button" id="nav-workflow" onclick="switchProject('workflow')" class="nav-icon w-12 h-12 rounded-2xl flex items-center justify-center transition-all text-sea/50 hover:bg-white hover:text-ink" aria-label="工作流项目">
+                        <i class="fas fa-terminal"></i>
+                    </button>
+                    <button type="button" id="nav-blogwriter" onclick="switchProject('blogwriter')" class="nav-icon w-12 h-12 rounded-2xl flex items-center justify-center transition-all text-sea/50 hover:bg-white hover:text-ink" aria-label="Blog Writer 项目">
+                        <i class="fas fa-pen-nib"></i>
+                    </button>
+                    <button type="button" id="nav-competitor" onclick="switchProject('competitor')" class="nav-icon w-12 h-12 rounded-2xl flex items-center justify-center transition-all text-sea/50 hover:bg-white hover:text-ink" aria-label="Competitor Monitor 项目">
+                        <i class="fas fa-chart-line"></i>
+                    </button>
+                </div>
+
+                <div class="flex-grow bg-canvas rounded-2xl md:rounded-3xl overflow-hidden border border-white/50 shadow-[0_24px_80px_-32px_rgba(20,20,19,0.12)] flex flex-col lg:flex-row">
+                    <div id="detail-content-inner" class="detail-content-inner flex-grow flex flex-col lg:flex-row lg:items-stretch min-h-0 w-full">
+                    <div id="detail-left-col" class="w-full lg:w-[65%] bg-mist/35 flex items-center justify-center p-8 lg:p-12 relative min-h-[280px] lg:min-h-0 transition-[width] duration-500 ease-out">
+                        <div id="detail-image-wrap" class="detail-media-wrap w-full overflow-hidden rounded-2xl shadow-[0_1px_0_rgba(20,20,19,0.06)] bg-white ring-1 ring-black/[0.06] flex items-center justify-center" style="aspect-ratio: 2940/1660;">
+                            <div id="detail-image" class="w-full h-full flex items-center justify-center text-mist/80 italic overflow-hidden"></div>
+                        </div>
+                        <div id="detail-maze-wrap" class="hidden absolute inset-8 lg:inset-12 flex items-center justify-center rounded-2xl overflow-hidden bg-white ring-1 ring-black/[0.06]">
+                            <div id="maze-grid" class="grid gap-px bg-mist" style="aspect-ratio: 1;"></div>
+                        </div>
+                        <div id="detail-nav-buttons" class="detail-carousel-nav hidden bottom-4 left-1/2 -translate-x-1/2 items-center gap-3 md:bottom-8 md:gap-4">
+                            <button type="button" id="detail-prev" class="min-w-[44px] min-h-[44px] w-12 h-12 rounded-full bg-white/95 backdrop-blur border border-black/[0.08] shadow-md flex items-center justify-center text-sea hover:bg-white hover:text-ink transition-all" aria-label="上一张">
+                                <i class="fas fa-chevron-left text-sm"></i>
+                            </button>
+                            <button type="button" id="detail-next" class="min-w-[44px] min-h-[44px] w-12 h-12 rounded-full bg-white/95 backdrop-blur border border-black/[0.08] shadow-md flex items-center justify-center text-sea hover:bg-white hover:text-ink transition-all" aria-label="下一张">
+                                <i class="fas fa-chevron-right text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="detail-right-col" class="w-full lg:w-[35%] px-8 py-10 md:px-10 md:py-12 lg:pl-12 lg:pr-11 lg:py-14 flex flex-col flex-1 min-h-0 min-w-0 bg-canvas/95 transition-[width] duration-500 ease-out">
+                        <header class="shrink-0 space-y-1">
+                            <div id="detail-tag" class="text-[11px] font-bold tracking-[0.22em] uppercase text-sea/60">AI Chatbot开发</div>
+                            <h3 id="detail-title" class="font-serif text-3xl lg:text-[2.625rem] font-semibold text-ink mb-0 leading-[1.14] tracking-tight">Mindweave</h3>
+                        </header>
+                        <div id="detail-desc-outer" class="flex-1 min-h-0 w-full min-w-0 mt-9 mb-3">
+                            <div id="detail-desc" class="w-full min-w-0 text-ink/80 leading-relaxed text-base lg:text-[1.0625rem] font-medium"></div>
+                        </div>
+                        <footer class="shrink-0 pt-6 mt-auto border-t border-ink/[0.08]">
+                            <a id="detail-github" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sea hover:text-ink font-semibold text-sm">
+                                <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                            </a>
+                        </footer>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-28 md:py-36 px-6 sm:px-8 lg:px-12 bg-canvas border-t border-white/50">
+        <div class="max-w-[80rem] mx-auto w-full">
+            <p class="section-label mb-5">Expertise</p>
+            <h2 class="font-serif text-3xl md:text-[2.75rem] font-semibold text-ink mb-14 tracking-tight" data-i18n="skills.title">专业技能</h2>
+            <div class="flex flex-wrap gap-3 md:gap-4">
+                <span class="skill-pill px-7 py-3.5 rounded-full text-sm font-semibold transition-all hover:-translate-y-0.5" data-i18n="skills.p1">桌面调研</span>
+                <span class="skill-pill px-7 py-3.5 rounded-full text-sm font-semibold transition-all hover:-translate-y-0.5" data-i18n="skills.p2">定性研究</span>
+                <span class="skill-pill px-7 py-3.5 rounded-full text-sm font-semibold transition-all hover:-translate-y-0.5" data-i18n="skills.p3">定量研究</span>
+                <span class="skill-pill px-7 py-3.5 rounded-full text-sm font-semibold transition-all hover:-translate-y-0.5">Office</span>
+                <span class="skill-pill px-7 py-3.5 rounded-full text-sm font-semibold transition-all hover:-translate-y-0.5" data-i18n="skills.p5">进阶Excel</span>
+                <span class="skill-pill px-7 py-3.5 rounded-full text-sm font-semibold transition-all hover:-translate-y-0.5" data-i18n="skills.p6">数据可视化</span>
+                <span class="skill-pill px-7 py-3.5 rounded-full text-sm font-semibold transition-all hover:-translate-y-0.5">Python</span>
+                <span class="skill-pill px-7 py-3.5 rounded-full text-sm font-semibold transition-all hover:-translate-y-0.5">SQL</span>
+                <span class="skill-pill px-7 py-3.5 rounded-full text-sm font-semibold transition-all hover:-translate-y-0.5">Figma</span>
+                <span class="skill-pill px-7 py-3.5 rounded-full text-sm font-semibold transition-all hover:-translate-y-0.5">Cursor</span>
+                <span class="skill-pill px-7 py-3.5 rounded-full text-sm font-semibold transition-all hover:-translate-y-0.5" data-i18n="skills.p11">提示词工程</span>
+                <span class="skill-pill px-7 py-3.5 rounded-full text-sm font-semibold transition-all hover:-translate-y-0.5" data-i18n="skills.p12">高保真原型开发</span>
+                <span class="skill-pill px-7 py-3.5 rounded-full text-sm font-semibold transition-all hover:-translate-y-0.5" data-i18n="skills.p13">UI|UX优化</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 报道作品 (补全 6 篇, Sticky 堆叠) -->
+    <section id="projects" class="py-28 md:py-36 px-6 sm:px-8 lg:px-12 bg-wash border-t border-white/50">
+        <div class="max-w-[80rem] mx-auto">
+            <p class="section-label mb-5">Journalism</p>
+            <h2 class="font-serif text-3xl md:text-[2.75rem] font-semibold text-ink mb-16 md:mb-20 tracking-tight" data-i18n="journalism.title">报道作品</h2>
+            
+            <div class="space-y-16 pb-32">
+                <!-- 1 -->
+                <a href="https://mp.weixin.qq.com/s/aZaV322uVZ_uF4Mq-_ZW2Q" target="_blank" class="block group rounded-[2.75rem] md:rounded-[3rem] p-10 lg:p-14 sticky top-24 report-card transition-all duration-500">
+                    <div class="flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">
+                        <div class="w-full lg:w-5/12 aspect-[4/3] overflow-hidden rounded-3xl bg-mist/40 ring-1 ring-mist/60">
+                            <img src="my image:/mby.jpg" alt="毛白杨" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 transform group-hover:scale-105">
+                        </div>
+                        <div class="w-full lg:w-7/12">
+                            <div class="inline-block px-4 py-1.5 mb-8 rounded-full border border-mist text-sea/55 text-[10px] font-bold tracking-[0.2em] uppercase" data-i18n="j1.tag">非虚构</div>
+                            <h3 class="font-serif text-3xl md:text-4xl font-semibold text-ink mb-8 group-hover:text-sea transition-colors leading-tight tracking-tight" data-i18n="j1.title">毛白杨生，毛白杨死：杨絮飘过京城二十年</h3>
+                            <p class="text-sea/75 text-lg md:text-xl leading-relaxed font-medium" data-i18n="j1.desc">独立采访、调查，协助写作。梳理北京绿化政策变迁，将乏味的政策内容嵌入紧凑的新闻叙事。独立访谈多个部门与科研机构。</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 2 -->
+                <a href="https://mp.weixin.qq.com/s/Ngjlr4WAEuz9LKrlrrFxTw" target="_blank" class="block group rounded-[2.75rem] md:rounded-[3rem] p-10 lg:p-14 sticky top-28 report-card transition-all duration-500">
+                    <div class="flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">
+                        <div class="w-full lg:w-5/12 aspect-[4/3] overflow-hidden rounded-3xl bg-mist/40 ring-1 ring-mist/60">
+                             <img src="my image:/xqs.jpg" alt="解清帅" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 transform group-hover:scale-105">
+                        </div>
+                        <div class="w-full lg:w-7/12">
+                            <div class="inline-block px-4 py-1.5 mb-8 rounded-full border border-mist text-sea/55 text-[10px] font-bold tracking-[0.2em] uppercase" data-i18n="j2.tag">人物特稿</div>
+                            <h3 class="font-serif text-3xl md:text-4xl font-semibold text-ink mb-8 group-hover:text-sea transition-colors leading-tight tracking-tight" data-i18n="j2.title">被拐卖的解清帅回家这一年</h3>
+                            <p class="text-sea/75 text-lg md:text-xl leading-relaxed font-medium" data-i18n="j2.desc">独立采访写作。独家报道解清帅回归家庭后的故事冲突，深入探讨被拐卖孩子的身份认同与原生家庭重构过程中的复杂情感。</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 3 -->
+                <a href="https://mp.weixin.qq.com/s/1NSzhUJEHCjvhVhn6gwmOg" target="_blank" class="block group rounded-[2.75rem] md:rounded-[3rem] p-10 lg:p-14 sticky top-32 report-card transition-all duration-500">
+                    <div class="flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">
+                        <div class="w-full lg:w-5/12 aspect-[4/3] overflow-hidden rounded-3xl bg-mist/40 ring-1 ring-mist/60">
+                             <img src="my image:/subway.jpg" alt="重庆地铁" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 transform group-hover:scale-105">
+                        </div>
+                        <div class="w-full lg:w-7/12">
+                            <div class="inline-block px-4 py-1.5 mb-8 rounded-full border border-mist text-sea/55 text-[10px] font-bold tracking-[0.2em] uppercase" data-i18n="j3.tag">短报道</div>
+                            <h3 class="font-serif text-3xl md:text-4xl font-semibold text-ink mb-8 group-hover:text-sea transition-colors leading-tight tracking-tight" data-i18n="j3.title">输掉官司后，改变重庆地铁</h3>
+                            <p class="text-sea/75 text-lg md:text-xl leading-relaxed font-medium" data-i18n="j3.desc">独立采访写作。报道大学生起诉地铁的法庭新闻。该作品以非虚构方式引发社会对城市治理细节的关注，为该事件传播力最高之报道。</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 4 -->
+                <a href="https://mp.weixin.qq.com/s/68TJIXBmNKWE6_fa8LTk6w" target="_blank" class="block group rounded-[2.75rem] md:rounded-[3rem] p-10 lg:p-14 sticky top-36 report-card transition-all duration-500">
+                    <div class="flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">
+                        <div class="w-full lg:w-5/12 aspect-[4/3] overflow-hidden rounded-3xl bg-mist/40 ring-1 ring-mist/60">
+                             <img src="my image:/jx.jpg" alt="技校" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 transform group-hover:scale-105">
+                        </div>
+                        <div class="w-full lg:w-7/12">
+                             <div class="inline-block px-4 py-1.5 mb-8 rounded-full border border-mist text-sea/55 text-[10px] font-bold tracking-[0.2em] uppercase" data-i18n="j4.tag">自述稿</div>
+                            <h3 class="font-serif text-3xl md:text-4xl font-semibold text-ink mb-8 group-hover:text-sea transition-colors leading-tight tracking-tight" data-i18n="j4.title">进技校，老师比学生还会“混日子”</h3>
+                            <p class="text-sea/75 text-lg md:text-xl leading-relaxed font-medium" data-i18n="j4.desc">独立负责选题申报、采访及写作。以第一人称视角揭示职业教育底层现状，通过对师生状态的细腻刻画反映职校治理痛点。</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 5 -->
+                <a href="https://mp.weixin.qq.com/s/U5Cgah2JTIKqiTNZI6vpjQ" target="_blank" class="block group rounded-[2.75rem] md:rounded-[3rem] p-10 lg:p-14 sticky top-40 report-card transition-all duration-500">
+                    <div class="flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">
+                        <div class="w-full lg:w-5/12 aspect-[4/3] overflow-hidden rounded-3xl bg-mist/40 ring-1 ring-mist/60">
+                             <img src="my image:/z00.jpg" alt="动物园" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 transform group-hover:scale-105">
+                        </div>
+                        <div class="w-full lg:w-7/12">
+                            <div class="inline-block px-4 py-1.5 mb-8 rounded-full border border-mist text-sea/55 text-[10px] font-bold tracking-[0.2em] uppercase" data-i18n="j5.tag">非虚构</div>
+                            <h3 class="font-serif text-3xl md:text-4xl font-semibold text-ink mb-8 group-hover:text-sea transition-colors leading-tight tracking-tight" data-i18n="j5.title">失落的东北老县城，有一家全民喂养的动物园</h3>
+                            <p class="text-sea/75 text-lg md:text-xl leading-relaxed font-medium" data-i18n="j5.desc">独立采访写作。以动物园缺少饲料这一突发新闻为切口，展现东北工业县城衰落过程中的生存景象与社会互助心理。</p>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 6 -->
+                <a href="https://medium.com/@delwynmacain/beyond-controversy-what-change-has-the-enhanced-supplementary-labour-scheme-brought-to-hong-kong-0c94e29069f8" target="_blank" class="block group rounded-[2.75rem] md:rounded-[3rem] p-10 lg:p-14 sticky top-44 report-card transition-all duration-500">
+                    <div class="flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">
+                        <div class="w-full lg:w-5/12 aspect-[4/3] overflow-hidden rounded-3xl bg-mist/40 ring-1 ring-mist/60">
+                             <img src="my image:/hk.html.jpg" alt="香港劳工计划" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 transform group-hover:scale-105">
+                        </div>
+                        <div class="w-full lg:w-7/12">
+                            <div class="inline-block px-4 py-1.5 mb-8 rounded-full border border-mist text-sea/55 text-[10px] font-bold tracking-[0.2em] uppercase" data-i18n="j6.tag">数据新闻</div>
+                            <h3 class="font-serif text-3xl md:text-4xl font-semibold text-ink mb-8 group-hover:text-sea transition-colors leading-tight tracking-tight" data-i18n="j6.title">“补充劳工优化计划”给香港带来了什么改变？</h3>
+                            <p class="text-sea/75 text-lg md:text-xl leading-relaxed font-medium" data-i18n="j6.desc">负责数据清理、分析与叙事构建。通过对官方数据的可视化呈现，探讨劳工输入政策对香港就业市场的多重影响。</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 实习经历 -->
+    <section id="experience" class="py-28 md:py-36 px-6 sm:px-8 lg:px-12 bg-canvas border-t border-white/50">
+        <div class="max-w-[80rem] mx-auto">
+            <p class="section-label mb-5">Experience</p>
+            <h2 class="font-serif text-3xl md:text-[2.75rem] font-semibold text-ink mb-16 md:mb-20 tracking-tight" data-i18n="exp.title">实习经历</h2>
+            
+            <div class="space-y-6 md:space-y-8">
+                <div class="layer-card p-10 md:p-14 rounded-[2.75rem] md:rounded-[3rem] flex flex-col md:flex-row gap-10 md:gap-14 items-start">
+                    <div class="w-full md:w-5/12">
+                        <div class="text-sea/55 text-xs font-bold uppercase tracking-[0.2em] mb-5" data-i18n="exp.dw_org">深度赋智</div>
+                        <h3 class="font-serif text-2xl md:text-3xl font-semibold text-ink leading-tight" data-i18n="exp.dw_role">AI 产品实习生</h3>
+                    </div>
+                    <div class="w-full md:w-7/12">
+                        <p class="text-ink/80 text-lg md:text-xl leading-relaxed mb-8 font-medium" data-i18n="exp.dw_desc">负责海外 Coding Agent 产品 Atoms 全流程设计与迭代；主导公司核心 Atoms 平台功能模块设计与商业化落地；独立对接 5+ 需求全流程；帮助建立数据复盘体系。</p>
+                        <div class="text-sea/50 font-mono text-sm tabular-nums">2026.02 - 2026.05</div>
+                    </div>
+                </div>
+
+                <div class="layer-card p-10 md:p-14 rounded-[2.75rem] md:rounded-[3rem] flex flex-col md:flex-row gap-10 md:gap-14 items-start">
+                    <div class="w-full md:w-5/12">
+                        <div class="text-sea/55 text-xs font-bold uppercase tracking-[0.2em] mb-5" data-i18n="exp.nf_org">南方周末</div>
+                        <h3 class="font-serif text-2xl md:text-3xl font-semibold text-ink leading-tight" data-i18n="exp.nf_role">实习记者</h3>
+                    </div>
+                    <div class="w-full md:w-7/12">
+                        <p class="text-ink/80 text-lg md:text-xl leading-relaxed mb-8 font-medium" data-i18n="exp.nf_desc">协助特稿部记者工作，独立报道并撰写深度特稿。代表作包括城市治理报道《毛白杨生，毛白杨死》。</p>
+                        <div class="text-sea/50 font-mono text-sm tabular-nums">2023.12 - 2024.06</div>
+                    </div>
+                </div>
+
+                <div class="layer-card p-10 md:p-14 rounded-[2.75rem] md:rounded-[3rem] flex flex-col md:flex-row gap-10 md:gap-14 items-start">
+                    <div class="w-full md:w-5/12">
+                        <div class="text-sea/55 text-xs font-bold uppercase tracking-[0.2em] mb-5" data-i18n="exp.wy_org">网易传媒科技</div>
+                        <h3 class="font-serif text-2xl md:text-3xl font-semibold text-ink leading-tight" data-i18n="exp.wy_role">内容运营实习生</h3>
+                    </div>
+                    <div class="w-full md:w-7/12">
+                        <p class="text-ink/80 text-lg md:text-xl leading-relaxed mb-8 font-medium" data-i18n="exp.wy_desc">为非虚构栏目“看客InSight”撰稿。独立负责选题策划、深度人物采访及文章撰写工作。</p>
+                        <div class="text-sea/50 font-mono text-sm tabular-nums">2023.08 - 2023.12</div>
+                    </div>
+                </div>
+
+                <div class="layer-card p-10 md:p-14 rounded-[2.75rem] md:rounded-[3rem] flex flex-col md:flex-row gap-10 md:gap-14 items-start">
+                    <div class="w-full md:w-5/12">
+                        <div class="text-sea/55 text-xs font-bold uppercase tracking-[0.2em] mb-5" data-i18n="exp.cj_org">财经</div>
+                        <h3 class="font-serif text-2xl md:text-3xl font-semibold text-ink leading-tight" data-i18n="exp.cj_role">实习记者</h3>
+                    </div>
+                    <div class="w-full md:w-7/12">
+                        <p class="text-ink/80 text-lg md:text-xl leading-relaxed mb-8 font-medium" data-i18n="exp.cj_desc">负责健康产业资讯短视频内容产出。独立完成从选题申报、文案策划、视频剪辑到成片的全流程。</p>
+                        <div class="text-sea/50 font-mono text-sm tabular-nums">2023.02 - 2023.06</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="py-28 md:py-36 bg-ink text-white px-6 border-t border-white/10">
+        <div class="max-w-5xl mx-auto text-center">
+            <p class="section-label center on-dark mb-6">Contact</p>
+            <h2 class="font-serif text-3xl md:text-4xl font-semibold mb-10 tracking-tight text-white" data-i18n="contact.title">联系我</h2>
+            <div class="flex flex-col items-center gap-8">
+                <a href="mailto:juncheng6393@gmail.com" class="text-xl md:text-2xl font-normal text-white/95 hover:text-mist transition-colors break-all">juncheng6393@gmail.com</a>
+                <div class="w-12 h-px bg-sea/50 my-2"></div>
+                <p class="text-[10px] text-white/40 uppercase tracking-[0.35em] font-semibold">© 2026 LU JUNCHENG · PORTFOLIO</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const I18N = {
+            'zh-CN': {
+                'meta.title': '卢俊成 · 个人作品集', 'meta.brand': '卢俊成',
+                'nav.home': '主页', 'nav.ailab': 'AI 实验室', 'nav.skills': '专业技能', 'nav.projects': '报道作品', 'nav.experience': '实习经历', 'nav.contact': '联系我',
+                'hero.tagline': '新闻 · 非虚构 · 数据叙事 · AI 产品',
+                'hero.edu1_school': '香港中文大学', 'hero.edu1_major': '新闻学', 'hero.edu2_school': '中国传媒大学', 'hero.edu2_major': '传播学',
+                'ailab.title': 'AI 实验室', 'ailab.subtitle': '解决真实的痛点，让智能体成为可以落地的生产力。',
+                'card.mindweave.tag': 'AI Chatbot 开发', 'card.mindweave.lead': '你和AI 的对话历史是一种重要的资产。但这份资产从未真正属于你...', 'card.mindweave.sub': 'Mindweave 想改变这一点。',
+                'card.mindweave.pill1': '双窗交互', 'card.mindweave.pill2': '上下文管理',
+                'card.workflow.title': '长对话总结工作流', 'card.workflow.tag': '提示词工程',
+                'card.workflow.lead': '长篇对话中，AI常常混淆"讨论过程"和"最终结论"。向你介绍一套基于时序索引的审计工作流，让AI能够精准识别多轮对话中的关键节点，输出结构清晰的总结报告。',
+                'card.workflow.sub': '我想让AI甚至能够梳理一次歇斯底里的争吵。',
+                'card.blogwriter.lead': '独立开发者擅长写代码，却常为「发版宣传、技术博客」对着空白文档发愁。Blog Writer 在 IDE 内读取真实 README、git 历史与代码片段，按模板产出有据可查的文章，而不是臆造的营销话术。',
+                'card.blogwriter.sub': '三种文体 × 三种风格；强制会话 worklog 串联上下文，与 SEO 元信息、封面图提示词一并交付。',
+                'card.blogwriter.pill1': '上下文抽取',
+                'card.competitor.tag': 'Python · 竞品情报',
+                'card.competitor.lead': '监控竞品在 X 与官方博客的公开动态，用纵向时间轴串联功能发布节点；自动区分功能更新、PR 与一般内容，并可选飞书 Webhook 推送。',
+                'card.competitor.sub': '面向 Build in Public：把宣发节奏放在时间维度上读。',
+                'card.competitor.pill1': '时间轴 Dashboard',
+                'skills.title': '专业技能',
+                'skills.p1': '桌面调研', 'skills.p2': '定性研究', 'skills.p3': '定量研究', 'skills.p5': '进阶Excel', 'skills.p6': '数据可视化',
+                'skills.p11': '提示词工程', 'skills.p12': '高保真原型开发', 'skills.p13': 'UI|UX优化',
+                'journalism.title': '报道作品',
+                'j1.tag': '非虚构', 'j1.title': '毛白杨生，毛白杨死：杨絮飘过京城二十年', 'j1.desc': '独立采访、调查，协助写作。梳理北京绿化政策变迁，将乏味的政策内容嵌入紧凑的新闻叙事。独立访谈多个部门与科研机构。',
+                'j2.tag': '人物特稿', 'j2.title': '被拐卖的解清帅回家这一年', 'j2.desc': '独立采访写作。独家报道解清帅回归家庭后的故事冲突，深入探讨被拐卖孩子的身份认同与原生家庭重构过程中的复杂情感。',
+                'j3.tag': '短报道', 'j3.title': '输掉官司后，改变重庆地铁', 'j3.desc': '独立采访写作。报道大学生起诉地铁的法庭新闻。该作品以非虚构方式引发社会对城市治理细节的关注，为该事件传播力最高之报道。',
+                'j4.tag': '自述稿', 'j4.title': '进技校，老师比学生还会“混日子”', 'j4.desc': '独立负责选题申报、采访及写作。以第一人称视角揭示职业教育底层现状，通过对师生状态的细腻刻画反映职校治理痛点。',
+                'j5.tag': '非虚构', 'j5.title': '失落的东北老县城，有一家全民喂养的动物园', 'j5.desc': '独立采访写作。以动物园缺少饲料这一突发新闻为切口，展现东北工业县城衰落过程中的生存景象与社会互助心理。',
+                'j6.tag': '数据新闻', 'j6.title': '“补充劳工优化计划”给香港带来了什么改变？', 'j6.desc': '负责数据清理、分析与叙事构建。通过对官方数据的可视化呈现，探讨劳工输入政策对香港就业市场的多重影响。',
+                'exp.title': '实习经历', 'exp.dw_org': '深度赋智', 'exp.dw_role': 'AI 产品实习生',
+                'exp.dw_desc': '负责海外 Coding Agent 产品 Atoms 全流程设计与迭代；主导公司核心 Atoms 平台功能模块设计与商业化落地；独立对接 5+ 需求全流程；帮助建立数据复盘体系。',
+                'exp.nf_org': '南方周末', 'exp.nf_role': '实习记者', 'exp.nf_desc': '协助特稿部记者工作，独立报道并撰写深度特稿。代表作包括城市治理报道《毛白杨生，毛白杨死》。',
+                'exp.wy_org': '网易传媒科技', 'exp.wy_role': '内容运营实习生', 'exp.wy_desc': '为非虚构栏目“看客InSight”撰稿。独立负责选题策划、深度人物采访及文章撰写工作。',
+                'exp.cj_org': '财经', 'exp.cj_role': '实习记者', 'exp.cj_desc': '负责健康产业资讯短视频内容产出。独立完成从选题申报、文案策划、视频剪辑到成片的全流程。',
+                'contact.title': '联系我',
+                'aria.prev': '上一张', 'aria.next': '下一张'
+            },
+            'zh-TW': {
+                'meta.title': '盧俊成 · 個人作品集', 'meta.brand': '盧俊成',
+                'nav.home': '主頁', 'nav.ailab': 'AI 實驗室', 'nav.skills': '專業技能', 'nav.projects': '報導作品', 'nav.experience': '實習經歷', 'nav.contact': '聯絡我',
+                'hero.tagline': '新聞 · 非虛構 · 數據敘事 · AI 產品',
+                'hero.edu1_school': '香港中文大學', 'hero.edu1_major': '新聞學', 'hero.edu2_school': '中國傳媒大學', 'hero.edu2_major': '傳播學',
+                'ailab.title': 'AI 實驗室', 'ailab.subtitle': '解決真實的痛點，讓智慧體成為可以落地的生產力。',
+                'card.mindweave.tag': 'AI Chatbot 開發', 'card.mindweave.lead': '你和 AI 的對話歷史是一種重要的資產。但這份資產從未真正屬於你……', 'card.mindweave.sub': 'Mindweave 想改變這一點。',
+                'card.mindweave.pill1': '雙窗互動', 'card.mindweave.pill2': '上下文管理',
+                'card.workflow.title': '長對話總結工作流', 'card.workflow.tag': '提示詞工程',
+                'card.workflow.lead': '長篇對話中，AI 常混淆「討論過程」與「最終結論」。向你介紹一套基於時序索引的稽核工作流，讓 AI 能精準辨識多輪對話中的關鍵節點，輸出結構清晰的總結報告。',
+                'card.workflow.sub': '我想讓 AI 甚至能梳理一次歇斯底里的爭吵。',
+                'card.blogwriter.lead': '獨立開發者擅長寫程式，卻常為「發版宣傳、技術部落格」對著空白文件發愁。Blog Writer 在 IDE 內讀取真實 README、git 歷史與程式片段，依模板產出有據可查的文章，而不是臆造的行銷話術。',
+                'card.blogwriter.sub': '三種文體 × 三種風格；強制會話 worklog 串聯上下文，與 SEO 元資訊、封面圖提示詞一併交付。',
+                'card.blogwriter.pill1': '上下文抽取',
+                'card.competitor.tag': 'Python · 競品情報',
+                'card.competitor.lead': '監控競品在 X 與官方部落格的公開動態，以縱向時間軸串聯功能發布節點；自動區分功能更新、PR 與一般內容，並可選飛書 Webhook 推送。',
+                'card.competitor.sub': '面向 Build in Public：把宣發節奏放在時間維度上讀。',
+                'card.competitor.pill1': '時間軸 Dashboard',
+                'skills.title': '專業技能',
+                'skills.p1': '桌面調研', 'skills.p2': '質性研究', 'skills.p3': '量化研究', 'skills.p5': '進階 Excel', 'skills.p6': '資料視覺化',
+                'skills.p11': '提示詞工程', 'skills.p12': '高保真原型開發', 'skills.p13': 'UI|UX 優化',
+                'journalism.title': '報導作品',
+                'j1.tag': '非虛構', 'j1.title': '毛白楊生，毛白楊死：楊絮飄過京城二十年', 'j1.desc': '獨立採訪、調查，協助寫作。梳理北京綠化政策變遷，將乏味的政策內容嵌入緊湊的新聞敘事。獨立訪談多個部門與科研機構。',
+                'j2.tag': '人物特稿', 'j2.title': '被拐賣的解清帥回家這一年', 'j2.desc': '獨立採訪寫作。獨家報導解清帥回歸家庭後的故事衝突，深入探討被拐賣孩子的身分認同與原生家庭重構過程中的複雜情感。',
+                'j3.tag': '短報導', 'j3.title': '輸掉官司後，改變重慶地鐵', 'j3.desc': '獨立採訪寫作。報導大學生起訴地鐵的法庭新聞。該作品以非虛構方式引發社會對城市治理細節的關注，為該事件傳播力最高之報導。',
+                'j4.tag': '自述稿', 'j4.title': '進技校，老師比學生還會「混日子」', 'j4.desc': '獨立負責選題申報、採訪及寫作。以第一人稱視角揭示職業教育底層現狀，透過對師生狀態的細膩刻畫反映職校治理痛點。',
+                'j5.tag': '非虛構', 'j5.title': '失落的東北老縣城，有一家全民餵養的動物園', 'j5.desc': '獨立採訪寫作。以動物園缺少飼料這一突發新聞為切口，展現東北工業縣城衰落過程中的生存景象與社會互助心理。',
+                'j6.tag': '數據新聞', 'j6.title': '「補充勞工優化計畫」給香港帶來了什麼改變？', 'j6.desc': '負責資料清理、分析與敘事建構。透過對官方資料的可視化呈現，探討勞工輸入政策對香港就業市場的多重影響。',
+                'exp.title': '實習經歷', 'exp.dw_org': '深度賦智', 'exp.dw_role': 'AI 產品實習生',
+                'exp.dw_desc': '負責海外 Coding Agent 產品 Atoms 全流程設計與迭代；主導公司核心 Atoms 平台功能模組設計與商業化落地；獨立對接 5+ 需求全流程；協助建立資料複盤體系。',
+                'exp.nf_org': '南方周末', 'exp.nf_role': '實習記者', 'exp.nf_desc': '協助特稿部記者工作，獨立報導並撰寫深度特稿。代表作包括城市治理報導《毛白楊生，毛白楊死》。',
+                'exp.wy_org': '網易傳媒科技', 'exp.wy_role': '內容營運實習生', 'exp.wy_desc': '為非虛構欄目「看客 InSight」撰稿。獨立負責選題策劃、深度人物採訪及文章撰寫工作。',
+                'exp.cj_org': '財經', 'exp.cj_role': '實習記者', 'exp.cj_desc': '負責健康產業資訊短影片內容產出。獨立完成從選題申報、文案策劃、影片剪輯到成片的全流程。',
+                'contact.title': '聯絡我',
+                'aria.prev': '上一張', 'aria.next': '下一張'
+            },
+            'en': {
+                'meta.title': 'LU Juncheng · Portfolio', 'meta.brand': 'LU Juncheng',
+                'nav.home': 'Home', 'nav.ailab': 'AI Lab', 'nav.skills': 'Expertise', 'nav.projects': 'Reporting', 'nav.experience': 'Experience', 'nav.contact': 'Contact',
+                'hero.tagline': 'News · Narrative nonfiction · Data-driven stories · AI product work',
+                'hero.edu1_school': 'The Chinese University of Hong Kong', 'hero.edu1_major': 'Journalism',
+                'hero.edu2_school': 'Communication University of China', 'hero.edu2_major': 'Communication',
+                'ailab.title': 'AI Lab', 'ailab.subtitle': 'Tackle real problems—and put agents to work as tools you can ship.',
+                'card.mindweave.tag': 'AI chatbot development', 'card.mindweave.lead': 'The conversations you build with AI are an asset—yet they rarely feel truly yours.', 'card.mindweave.sub': 'Mindweave is meant to change that.',
+                'card.mindweave.pill1': 'Dual-pane layout', 'card.mindweave.pill2': 'Context management',
+                'card.workflow.title': 'Long-dialogue summarization workflow', 'card.workflow.tag': 'Prompt engineering',
+                'card.workflow.lead': 'Long threads blur “what we debated” with “what we decided.” This workflow uses time-indexed anchors to audit the dialogue and surface clean, structured summaries.',
+                'card.workflow.sub': 'Even sharp enough to make sense of a bruising argument.',
+                'card.blogwriter.lead': 'Indie developers ship code yet stall on launch posts and technical blogs. Blog Writer draws on real READMEs, git history, and code inside the IDE—grounded drafts, not hollow marketing.',
+                'card.blogwriter.sub': 'Three formats × three voices; session worklogs carry context forward, with SEO metadata and cover-image prompts in the same pass.',
+                'card.blogwriter.pill1': 'Context extraction',
+                'card.competitor.tag': 'Python · competitive intelligence',
+                'card.competitor.lead': 'Aggregate rivals’ moves on X and official blogs on a vertical timeline; separate product drops from PR and noise; optional Feishu webhooks.',
+                'card.competitor.sub': 'For build-in-public teams: watch launch cadence unfold over time.',
+                'card.competitor.pill1': 'Timeline dashboard',
+                'skills.title': 'Expertise',
+                'skills.p1': 'Desk research', 'skills.p2': 'Qualitative research', 'skills.p3': 'Quantitative research', 'skills.p5': 'Advanced Excel', 'skills.p6': 'Data visualization',
+                'skills.p11': 'Prompt engineering', 'skills.p12': 'High-fidelity prototyping', 'skills.p13': 'UI/UX refinement',
+                'journalism.title': 'Selected reporting',
+                'j1.tag': 'Nonfiction', 'j1.title': 'When poplars live and die: twenty years of spring snow in Beijing', 'j1.desc': 'Reporting and fieldwork on how Beijing’s tree-planting policy evolved—dense policy, told as a tight narrative, with agencies and researchers on the record.',
+                'j2.tag': 'Profile', 'j2.title': 'A year after a trafficked son came home', 'j2.desc': 'Exclusive follow-up on friction within the reunited family—identity, loyalty, and the slow work of rebuilding trust.',
+                'j3.tag': 'News', 'j3.title': 'They lost the lawsuit—and Chongqing’s metro changed', 'j3.desc': 'Court reporting on students who sued the metro; a granular look at urban governance that became the most-shared story on the beat.',
+                'j4.tag': 'First person', 'j4.title': 'Inside a trade school where teachers mark time', 'j4.desc': 'From pitch to publish: vocational education in the first person—students and teachers caught in the same drift.',
+                'j5.tag': 'Nonfiction', 'j5.title': 'In a fading county in the northeast, a zoo the whole town keeps alive', 'j5.desc': 'When feed ran out, a story of industrial decline—and of neighbors feeding what the city could not.',
+                'j6.tag': 'Data journalism', 'j6.title': 'What Hong Kong’s supplementary labour scheme really changed', 'j6.desc': 'Cleaning, analyzing, and visualizing official figures to trace how imported labor reshaped the job market.',
+                'exp.title': 'Experience', 'exp.dw_org': 'DeepWisdom', 'exp.dw_role': 'AI product intern',
+                'exp.dw_desc': 'End-to-end design and iteration on Atoms, the overseas coding-agent product; led core platform modules through commercialization; owned five-plus requirements from scoping to delivery; helped establish a data review practice.',
+                'exp.nf_org': 'Southern Weekly', 'exp.nf_role': 'Reporting intern',
+                'exp.nf_desc': 'Worked with the long-form desk—reporting and writing features, including the urban-policy piece on Beijing’s poplars.',
+                'exp.wy_org': 'NetEase Media', 'exp.wy_role': 'Content intern',
+                'exp.wy_desc': 'Contributed to the nonfiction column Kanke InSight—developing pitches, conducting in-depth interviews, and filing drafts.',
+                'exp.cj_org': 'Caijing', 'exp.cj_role': 'Reporting intern',
+                'exp.cj_desc': 'Short-form health video—pitch through script, edit, and final cut.',
+                'contact.title': 'Contact',
+                'aria.prev': 'Previous slide', 'aria.next': 'Next slide'
+            }
+        };
+
+        let currentLang = localStorage.getItem('portfolio-lang') || 'en';
+        if (!['zh-CN', 'zh-TW', 'en'].includes(currentLang)) currentLang = 'en';
+
+        function t(key) {
+            var m = I18N[currentLang];
+            var v = m && m[key];
+            if (v !== undefined && v !== '') return v;
+            return (I18N['zh-CN'][key] !== undefined ? I18N['zh-CN'][key] : key);
+        }
+
+        function applyI18n() {
+            document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                var key = el.getAttribute('data-i18n');
+                if (key) el.textContent = t(key);
+            });
+            document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+                var key = el.getAttribute('data-i18n-alt');
+                if (key) el.setAttribute('alt', t(key));
+            });
+            document.title = t('meta.title');
+            var dt = document.getElementById('doc-title');
+            if (dt) dt.textContent = t('meta.title');
+            document.documentElement.lang = currentLang === 'zh-TW' ? 'zh-Hant' : (currentLang === 'en' ? 'en' : 'zh-CN');
+            var prevBtn = document.getElementById('detail-prev');
+            var nextBtn = document.getElementById('detail-next');
+            if (prevBtn) prevBtn.setAttribute('aria-label', t('aria.prev'));
+            if (nextBtn) nextBtn.setAttribute('aria-label', t('aria.next'));
+        }
+
+        function updateLangButtons() {
+            document.querySelectorAll('.lang-btn').forEach(function (btn) {
+                var l = btn.getAttribute('data-set-lang');
+                var on = l === currentLang;
+                btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+                if (on) {
+                    btn.classList.add('bg-ink', 'text-white', 'shadow-sm');
+                    btn.classList.remove('text-ink/45');
+                } else {
+                    btn.classList.remove('bg-ink', 'text-white', 'shadow-sm');
+                    btn.classList.add('text-ink/45');
+                }
+            });
+        }
+
+        function setLang(lang) {
+            if (!['zh-CN', 'zh-TW', 'en'].includes(lang)) return;
+            currentLang = lang;
+            localStorage.setItem('portfolio-lang', lang);
+            applyI18n();
+            updateLangButtons();
+            if (document.body.classList.contains('detail-active')) {
+                switchProject(currentProject);
+            }
+        }
+
+        document.querySelectorAll('.lang-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                setLang(btn.getAttribute('data-set-lang'));
+            });
+        });
+
+        function zhTWify(s) {
+            if (!s) return s;
+            var rep = [
+                ['很多人还没有意识到', '很多人還沒有意識到'], ['对话历史', '對話歷史'], ['灵感与洞见', '靈感與洞見'], ['漫长记录里', '漫長記錄裡'], ['难以检索', '難以檢索'], ['如何被组装', '如何被組裝'], ['回复质量', '回覆品質'], ['遗憾的是', '遺憾的是'], ['对话历史管理', '對話歷史管理'], ['上下文记忆', '上下文記憶'], ['用户难以理解与干预', '用戶難以理解與干預'], ['不恰当的上下文', '不恰當的上下文'], ['会带来干扰', '會帶來干擾'], ['拉低回复质量', '拉低回覆品質'], ['将对话管理', '將對話管理'], ['知识图谱', '知識圖譜'], ['帮助更有效地组织与利用信息', '幫助更有效地組織與利用資訊'],
+                ['解决方案一览', '解決方案一覽'], ['智能组织', '智慧組織'], ['树形节点', '樹形節點'], ['让对话有脉络', '讓對話有脈絡'], ['可视化思考', '可視化思考'], ['思维导图呈现关联', '思維導圖呈現關聯'], ['个性化模板', '個性化模板'], ['为不同场景定制行为', '為不同場景定制行為'], ['多维度管理', '多維度管理'], ['锚点、双窗口等自主管理', '錨點、雙窗口等自主管理'], ['可控上下文', '可控上下文'], ['透明组装', '透明組裝'], ['减少冗余干扰', '減少冗餘干擾'],
+                ['左侧对话资源管理器', '左側對話資源管理器'], ['对话窗口', '對話窗口'], ['创建多组分支', '創建多組分支'], ['层级映射', '層級映射'], ['资源管理器', '資源管理器'], ['分支与父节点上下文互通', '分支與父節點上下文互通'], ['递归与路径隔离', '遞歸與路徑隔離'], ['分级加权压缩', '分級加權壓縮'], ['兼顾树状结构与精准度', '兼顧樹狀結構與精準度'], ['不偏离主线', '不偏離主線'], ['深入话题', '深入話題'], ['自主管理上下文', '自主管理上下文'],
+                ['中间为对话输入区', '中間為對話輸入區'], ['回到任意一轮下开启分支', '回到任意一輪下開啟分支'], ['后续问答在子分支内隔离', '後續問答在子分支內隔離'], ['保证对话连贯', '保證對話連貫'],
+                ['右侧为文本锚点', '右側為文本錨點'], ['选中对话中的任意文本', '選中對話中的任意文本'], ['书签锚点', '書籤錨點'], ['冗长记录中快速定位与回溯', '冗長記錄中快速定位與回溯'],
+                ['双窗沉浸式布局', '雙窗沉浸式佈局'], ['左右窗口独立运行', '左右窗口獨立運行'], ['一边写代码边查文档', '一邊寫程式邊查文件'], ['师生分屏', '師生分屏'], ['从资源管理器拖拽对话到右侧', '從資源管理器拖拽對話到右側'], ['多任务并行', '多任務並行'],
+                ['自定义 AI Gems', '自定義 AI Gems'], ['内置', '內建'], ['领域指令集', '領域指令集'], ['系统提示词', '系統提示詞'], ['快速切换', '快速切換'], ['头脑风暴', '頭腦風暴'],
+                ['思维导图', '思維導圖'], ['以导图呈现全部对话节点', '以導圖呈現全部對話節點'], ['把握结构与定位内容', '把握結構與定位內容'], ['支持导出', '支援導出'], ['智能总结报告', '智慧總結報告'], ['清洗工作流提炼要点', '清洗工作流提煉要點'],
+                ['竞品情报', '競品情報'], ['AI Chatbot开发', 'AI Chatbot 開發'], ['长对话总结工作流优化', '長對話總結工作流優化'], ['针对长篇对话中', '針對長篇對話中'], ['讨论过程', '討論過程'], ['最终定论', '最終定論'], ['时序索引', '時序索引'], ['索引与 Prompt 策略', '索引與 Prompt 策略'], ['行号锚点', '行號錨點'], ['被否决方案', '被否決方案'], ['多轮讨论', '多輪討論'], ['总结报告', '總結報告'], ['官方博客', '官方部落格'], ['聚合竞品在', '聚合競品在'], ['飞书', '飛書'], ['员工账号', '員工帳號'], ['创始人', '創辦人'], ['技术博客', '技術部落格'], ['新模型发布', '新模型發布'], ['上线', '上線'], ['竞品监控', '競品監控'], ['时间轴', '時間軸'], ['输入', '輸入'], ['输出', '輸出'], ['仓库上下文', '倉庫上下文'], ['代码路径', '程式路徑'], ['按日记录', '按日記錄'], ['下轮续写带上文', '下輪續寫帶上文'], ['模板结构', '模板結構'], ['引用真实片段', '引用真實片段'], ['发布套件', '發布套件'], ['元信息', '元資訊'], ['封面图', '封面圖'], ['员工 X', '員工 X'], ['面向独立开发者产品', '面向獨立開發者產品'], ['代码路径', '程式路徑'], ['抽取真实上下文再成稿', '抽取真實上下文再成稿'], ['营销腔', '行銷腔'], ['文章类型与写作风格', '文章類型與寫作風格'], ['文章类型', '文章類型'], ['发版与功能上线', '發版與功能上線'], ['采访优先', '採訪優先'], ['内部发现', '內部發現'], ['采访提纲', '採訪提綱'], ['工程向长文', '工程向長文'], ['写作风格', '寫作風格'], ['每轮结束写入会话日志', '每輪結束寫入會話日誌'], ['下一轮优先回读', '下一輪優先回讀'], ['保持叙事连贯', '保持敘事連貫'], ['用户输入保留原文', '用戶輸入保留原文'], ['时间戳 bullet 摘要', '時間戳 bullet 摘要'], ['交付物', '交付物'], ['结构化正文', '結構化正文'], ['可引用代码片段', '可引用程式碼片段'], ['元数据', '元資料'], ['封面图生成提示词', '封面圖生成提示詞'], ['用 Python 聚合竞品', '用 Python 聚合競品'], ['公开动态', '公開動態'], ['纵向时间轴', '縱向時間軸'], ['功能发布节奏', '功能發布節奏'], ['宣发', '宣發'], ['架构与脚本', '架構與腳本'], ['公司名', '公司名'], ['是否飞书通知', '是否飛書通知'], ['抓取增量', '抓取增量'], ['生成纯 HTML', '生成純 HTML'], ['分类与展示', '分類與展示'], ['按关键词分为', '按關鍵字分為'], ['PR 宣传', 'PR 宣傳'], ['帖文与博客卡片横向对照', '帖文與部落格卡片橫向對照'], ['可将员工名单转为监控', '可將員工名單轉為監控'], ['环境与场景', '環境與場景'], ['浏览器侧', '瀏覽器側'], ['数据落盘', '資料落盤'], ['适用于', '適用於'], ['策略团队', '策略團隊'], ['跟进竞品发版', '跟進競品發版'], ['智能体调度', '智慧體調度']
+            ];
+            var out = s;
+            rep.forEach(function (pair) {
+                out = out.split(pair[0]).join(pair[1]);
+            });
+            return out;
+        }
+
+        // Mindweave：9 张演示顺序，文字参考 README
+        const MINDEWEAVE_SLIDES_ZH_CN = [
+            { type: 'stitched', activeIndex: -1, text: '<article class="detail-prose"><p class="detail-prose-lead detail-prose-p">很多人还没有意识到，你和 AI 的对话历史是一种重要的资产。灵感与洞见常散落在漫长记录里，难以检索；上下文如何被组装，又直接影响回复质量。</p><p class="detail-prose-p">遗憾的是，主流 AI Chatbot 往往缺少可操作的对话历史管理；上下文记忆更像黑盒，用户难以理解与干预。不恰当的上下文会带来干扰，拉低回复质量。</p><p class="detail-prose-p">MindWeave 将对话管理、思维导图与知识图谱结合，帮助更有效地组织与利用信息。</p><details class="detail-collapse"><summary><span>解决方案一览</span><span class="detail-collapse-icon"><i class="fas fa-chevron-down text-[10px] text-sea/50"></i></span></summary><div class="detail-collapse-body"><ul class="detail-prose-list"><li><strong class="text-ink/90">智能组织：</strong>树形节点，让对话有脉络</li><li><strong class="text-ink/90">可视化思考：</strong>思维导图呈现关联</li><li><strong class="text-ink/90">个性化模板：</strong>Gems 为不同场景定制行为</li><li><strong class="text-ink/90">多维度管理：</strong>锚点、双窗口等自主管理</li><li><strong class="text-ink/90">可控上下文：</strong>透明组装，减少冗余干扰</li></ul></div></details></article>' },
+            { type: 'stitched', activeIndex: 0, text: '<article class="detail-prose"><p class="detail-prose-p">左侧对话资源管理器：可为一个对话窗口创建多组分支，层级映射在资源管理器。分支与父节点上下文互通，通过递归与路径隔离、分级加权压缩，兼顾树状结构与精准度；可在不偏离主线的前提下深入话题，并自主管理上下文。</p></article>' },
+            { type: 'stitched', activeIndex: 1, text: '<article class="detail-prose"><p class="detail-prose-p">中间为对话输入区。可回到任意一轮下开启分支，后续问答在子分支内隔离，保证对话连贯。</p></article>' },
+            { type: 'stitched', activeIndex: 2, text: '<article class="detail-prose"><p class="detail-prose-p">右侧为文本锚点（Bookmarks）：选中对话中的任意文本即可创建「书签锚点」，在冗长记录中快速定位与回溯。</p></article>' },
+            { type: 'single', img: '双窗模式.png', text: '<article class="detail-prose"><p class="detail-prose-p">双窗沉浸式布局：左右窗口独立运行。可一边写代码边查文档，或师生分屏。从资源管理器拖拽对话到右侧即可进入双窗，多任务并行。</p></article>' },
+            { type: 'single', img: 'gem设置.png', text: '<article class="detail-prose"><p class="detail-prose-p">自定义 AI Gems：内置 PM、CTO、CFO 等领域指令集，支持专属 System Instructions（系统提示词），同一窗口快速切换 Gem，做头脑风暴。</p></article>' },
+            { type: 'single', img: 'gem设置1.png', text: '<article class="detail-prose"><p class="detail-prose-p">自定义 AI Gems：内置 PM、CTO、CFO 等领域指令集，支持专属 System Instructions（系统提示词），同一窗口快速切换 Gem，做头脑风暴。</p></article>' },
+            { type: 'single', img: '切换gem.png', text: '<article class="detail-prose"><p class="detail-prose-p">自定义 AI Gems：内置 PM、CTO、CFO 等领域指令集，支持专属 System Instructions（系统提示词），同一窗口快速切换 Gem，做头脑风暴。</p></article>' },
+            { type: 'single', img: '思维导图.png', text: '<article class="detail-prose"><p class="detail-prose-p">思维导图：以导图呈现全部对话节点，把握结构与定位内容。支持导出 JSON、Markdown；也可导出智能总结报告，用清洗工作流提炼要点。</p></article>' }
+        ];
+        const MINDEWEAVE_SLIDES_EN = [
+            { type: 'stitched', activeIndex: -1, text: '<article class="detail-prose"><p class="detail-prose-lead detail-prose-p">Your history with an AI is worth keeping—yet insights slip through long threads, and the way context is stitched together decides the quality of every reply.</p><p class="detail-prose-p">Most chatbots treat history as an afterthought: memory is opaque, hard to steer, and easy to pollute. Poor context means worse answers.</p><p class="detail-prose-p">MindWeave weaves together conversation management, mind mapping, and knowledge graphs so you can organize what matters—and put it back to work.</p><details class="detail-collapse"><summary><span>At a glance</span><span class="detail-collapse-icon"><i class="fas fa-chevron-down text-[10px] text-sea/50"></i></span></summary><div class="detail-collapse-body"><ul class="detail-prose-list"><li><strong class="text-ink/90">Structured threads:</strong> tree-shaped nodes that keep the arc of a chat legible</li><li><strong class="text-ink/90">See the links:</strong> mind maps for how ideas connect</li><li><strong class="text-ink/90">Gems:</strong> reusable presets tuned to each scenario</li><li><strong class="text-ink/90">Fine-grained control:</strong> anchors, dual panes, and more</li><li><strong class="text-ink/90">Context you can trust:</strong> transparent assembly, less noise</li></ul></div></details></article>' },
+            { type: 'stitched', activeIndex: 0, text: '<article class="detail-prose"><p class="detail-prose-p">Left: a conversation tree—branch any window, mirror the hierarchy in the explorer, and keep parent context flowing through recursion, path isolation, and tiered compression. Go deep on a tangent without losing the through-line.</p></article>' },
+            { type: 'stitched', activeIndex: 1, text: '<article class="detail-prose"><p class="detail-prose-p">Center: the input area. Branch from any turn; the exchange stays inside that branch so the thread stays coherent.</p></article>' },
+            { type: 'stitched', activeIndex: 2, text: '<article class="detail-prose"><p class="detail-prose-p">Right: bookmarks—highlight any passage to drop an anchor and snap back to it in a long log.</p></article>' },
+            { type: 'single', img: '双窗模式.png', text: '<article class="detail-prose"><p class="detail-prose-p">Dual-pane mode: two independent surfaces—code beside docs, or two roles side by side. Drag a thread into the right pane and work in parallel without losing place.</p></article>' },
+            { type: 'single', img: 'gem设置.png', text: '<article class="detail-prose"><p class="detail-prose-p">Custom Gems—say, PM, CTO, or CFO—with their own system prompts; swap personas in one window when you need to think out loud.</p></article>' },
+            { type: 'single', img: 'gem设置1.png', text: '<article class="detail-prose"><p class="detail-prose-p">Custom Gems—say, PM, CTO, or CFO—with their own system prompts; swap personas in one window when you need to think out loud.</p></article>' },
+            { type: 'single', img: '切换gem.png', text: '<article class="detail-prose"><p class="detail-prose-p">Custom Gems—say, PM, CTO, or CFO—with their own system prompts; swap personas in one window when you need to think out loud.</p></article>' },
+            { type: 'single', img: '思维导图.png', text: '<article class="detail-prose"><p class="detail-prose-p">Mind map view: every node in view, structure at a glance. Export to JSON or Markdown—or run a cleanup pass and export a distilled brief.</p></article>' }
+        ];
+        function getMindweaveSlides() {
+            if (currentLang === 'en') return MINDEWEAVE_SLIDES_EN;
+            if (currentLang === 'zh-TW') {
+                return MINDEWEAVE_SLIDES_ZH_CN.map(function (sl) {
+                    return { type: sl.type, activeIndex: sl.activeIndex, img: sl.img, text: zhTWify(sl.text) };
+                });
+            }
+            return MINDEWEAVE_SLIDES_ZH_CN;
+        }
+        const MINDEWEAVE_STITCHED_IMGS = ['主工作区左.png', '主工作区中.png', '主工作区.png'];
+        const GITHUB_MINDWEAVE = 'https://github.com/JASONLOO-HUB/Mindweave-demo';
+        const GITHUB_WORKFLOW = 'https://github.com/JASONLOO-HUB/Mindweave-demo';
+        const GITHUB_BLOGWRITER = 'https://github.com/JASONLOO-HUB/blog_writer';
+        const GITHUB_COMPETITOR = 'https://github.com/JASONLOO-HUB/competitor-monitor';
+
+        const BLOGWRITER_PANEL_ZH = '<div class="blogwriter-pipeline w-full h-full min-h-[220px] flex flex-col items-center justify-center p-6 md:p-10 bg-gradient-to-b from-mist/30 to-white rounded-xl"><div class="w-full max-w-[320px]"><p class="text-[10px] font-bold tracking-[0.22em] uppercase text-sea/50 mb-5 text-center">输入 → 输出</p><div class="rounded-xl bg-white border border-mist px-4 py-3 shadow-[0_1px_0_rgba(20,20,19,0.04)]"><div class="text-[12px] font-semibold text-ink">仓库上下文</div><div class="text-[11px] text-sea/60 mt-1 leading-snug">README · git · 代码路径</div></div><div class="flex justify-center py-2 text-sea/35"><i class="fas fa-chevron-down text-sm" aria-hidden="true"></i></div><div class="rounded-xl bg-white border border-mist px-4 py-3 shadow-[0_1px_0_rgba(20,20,19,0.04)]"><div class="text-[12px] font-semibold text-ink">会话 worklog</div><div class="text-[11px] text-sea/60 mt-1 leading-snug">按日记录 · 下轮续写带上文</div></div><div class="flex justify-center py-2 text-sea/35"><i class="fas fa-chevron-down text-sm" aria-hidden="true"></i></div><div class="rounded-xl bg-white border border-mist px-4 py-3 shadow-[0_1px_0_rgba(20,20,19,0.04)]"><div class="text-[12px] font-semibold text-ink">文章草稿</div><div class="text-[11px] text-sea/60 mt-1 leading-snug">模板结构 · 引用真实片段</div></div><div class="flex justify-center py-2 text-sea/35"><i class="fas fa-chevron-down text-sm" aria-hidden="true"></i></div><div class="rounded-xl border border-sea/25 bg-paper px-4 py-3 shadow-sm"><div class="text-[12px] font-semibold text-ink">发布套件</div><div class="text-[11px] text-sea/60 mt-1 leading-snug">SEO 元信息 · 封面图 prompt</div></div></div></div>';
+        const BLOGWRITER_PANEL_EN = '<div class="blogwriter-pipeline w-full h-full min-h-[220px] flex flex-col items-center justify-center p-6 md:p-10 bg-gradient-to-b from-mist/30 to-white rounded-xl"><div class="w-full max-w-[320px]"><p class="text-[10px] font-bold tracking-[0.22em] uppercase text-sea/50 mb-5 text-center">Input → output</p><div class="rounded-xl bg-white border border-mist px-4 py-3 shadow-[0_1px_0_rgba(20,20,19,0.04)]"><div class="text-[12px] font-semibold text-ink">Repository context</div><div class="text-[11px] text-sea/60 mt-1 leading-snug">README · git history · code paths</div></div><div class="flex justify-center py-2 text-sea/35"><i class="fas fa-chevron-down text-sm" aria-hidden="true"></i></div><div class="rounded-xl bg-white border border-mist px-4 py-3 shadow-[0_1px_0_rgba(20,20,19,0.04)]"><div class="text-[12px] font-semibold text-ink">Session worklog</div><div class="text-[11px] text-sea/60 mt-1 leading-snug">Dated entries · next turn picks up where you left off</div></div><div class="flex justify-center py-2 text-sea/35"><i class="fas fa-chevron-down text-sm" aria-hidden="true"></i></div><div class="rounded-xl bg-white border border-mist px-4 py-3 shadow-[0_1px_0_rgba(20,20,19,0.04)]"><div class="text-[12px] font-semibold text-ink">Draft</div><div class="text-[11px] text-sea/60 mt-1 leading-snug">Scaffolded sections · cited code</div></div><div class="flex justify-center py-2 text-sea/35"><i class="fas fa-chevron-down text-sm" aria-hidden="true"></i></div><div class="rounded-xl border border-sea/25 bg-paper px-4 py-3 shadow-sm"><div class="text-[12px] font-semibold text-ink">Go-live bundle</div><div class="text-[11px] text-sea/60 mt-1 leading-snug">SEO fields · cover-image prompt</div></div></div></div>';
+        function getBlogwriterPanelHtml() {
+            if (currentLang === 'en') return BLOGWRITER_PANEL_EN;
+            if (currentLang === 'zh-TW') return zhTWify(BLOGWRITER_PANEL_ZH);
+            return BLOGWRITER_PANEL_ZH;
+        }
+
+        const COMPETITOR_MONITOR_PANEL_ZH = '<div class="competitor-dash w-full h-full min-h-[200px] flex flex-col p-4 md:p-6 bg-gradient-to-b from-mist/50 to-white rounded-xl text-left"><p class="text-[10px] font-bold tracking-[0.2em] uppercase text-sea/50 text-center mb-1">Dashboard</p><h4 class="text-sm font-bold text-ink text-center mb-3 leading-snug">竞品监控 · Build in Public 时间轴</h4><div class="flex flex-wrap justify-center gap-1.5 mb-4"><span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-ink text-white">全部</span><span class="px-2.5 py-1 rounded-full text-[10px] font-medium bg-mist text-sea/80">OpenAI</span><span class="px-2.5 py-1 rounded-full text-[10px] font-medium bg-mist text-sea/80">Anthropic</span><span class="px-2.5 py-1 rounded-full text-[10px] font-medium bg-mist text-sea/80">xAI</span></div><div class="competitor-timeline max-w-[340px] mx-auto w-full"><details><summary><span>OpenAI · <span class="text-sea/50 font-mono font-normal">2h</span></span><span class="competitor-timeline-chev"><i class="fas fa-chevron-down"></i></span></summary><div class="competitor-timeline-inner"><p class="text-[11px] text-sea mb-2 leading-relaxed">🔧 功能更新 · 新模型发布</p><div class="flex flex-wrap gap-1.5"><span class="text-[9px] px-1.5 py-0.5 rounded bg-white border border-mist">官方 Post</span><span class="text-[9px] px-1.5 py-0.5 rounded bg-white border border-mist">员工 X</span><span class="text-[9px] px-1.5 py-0.5 rounded bg-white border border-mist">技术博客</span></div></div></details><details><summary><span>Anthropic · <span class="text-sea/50 font-mono font-normal">1d</span></span><span class="competitor-timeline-chev"><i class="fas fa-chevron-down"></i></span></summary><div class="competitor-timeline-inner"><p class="text-[11px] text-sea mb-2 leading-relaxed">🔧 功能更新 · Claude 上线</p><div class="flex flex-wrap gap-1.5"><span class="text-[9px] px-1.5 py-0.5 rounded bg-white border border-mist">官方博客</span><span class="text-[9px] px-1.5 py-0.5 rounded bg-white border border-mist">创始人 X</span></div></div></details></div><p class="text-[9px] text-sea/40 text-center mt-4 font-mono leading-relaxed">python3 scripts/monitor.py<br>python3 scripts/dashboard.py</p></div>';
+        const COMPETITOR_MONITOR_PANEL_EN = '<div class="competitor-dash w-full h-full min-h-[200px] flex flex-col p-4 md:p-6 bg-gradient-to-b from-mist/50 to-white rounded-xl text-left"><p class="text-[10px] font-bold tracking-[0.2em] uppercase text-sea/50 text-center mb-1">Dashboard</p><h4 class="text-sm font-bold text-ink text-center mb-3 leading-snug">Competitive intel · build-in-public timeline</h4><div class="flex flex-wrap justify-center gap-1.5 mb-4"><span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-ink text-white">All</span><span class="px-2.5 py-1 rounded-full text-[10px] font-medium bg-mist text-sea/80">OpenAI</span><span class="px-2.5 py-1 rounded-full text-[10px] font-medium bg-mist text-sea/80">Anthropic</span><span class="px-2.5 py-1 rounded-full text-[10px] font-medium bg-mist text-sea/80">xAI</span></div><div class="competitor-timeline max-w-[340px] mx-auto w-full"><details><summary><span>OpenAI · <span class="text-sea/50 font-mono font-normal">2h</span></span><span class="competitor-timeline-chev"><i class="fas fa-chevron-down"></i></span></summary><div class="competitor-timeline-inner"><p class="text-[11px] text-sea mb-2 leading-relaxed">🔧 Release · new model</p><div class="flex flex-wrap gap-1.5"><span class="text-[9px] px-1.5 py-0.5 rounded bg-white border border-mist">Official post</span><span class="text-[9px] px-1.5 py-0.5 rounded bg-white border border-mist">Staff on X</span><span class="text-[9px] px-1.5 py-0.5 rounded bg-white border border-mist">Engineering blog</span></div></div></details><details><summary><span>Anthropic · <span class="text-sea/50 font-mono font-normal">1d</span></span><span class="competitor-timeline-chev"><i class="fas fa-chevron-down"></i></span></summary><div class="competitor-timeline-inner"><p class="text-[11px] text-sea mb-2 leading-relaxed">🔧 Release · Claude goes live</p><div class="flex flex-wrap gap-1.5"><span class="text-[9px] px-1.5 py-0.5 rounded bg-white border border-mist">Company blog</span><span class="text-[9px] px-1.5 py-0.5 rounded bg-white border border-mist">Founder on X</span></div></div></details></div><p class="text-[9px] text-sea/40 text-center mt-4 font-mono leading-relaxed">python3 scripts/monitor.py<br>python3 scripts/dashboard.py</p></div>';
+        function getCompetitorPanelHtml() {
+            if (currentLang === 'en') return COMPETITOR_MONITOR_PANEL_EN;
+            if (currentLang === 'zh-TW') return zhTWify(COMPETITOR_MONITOR_PANEL_ZH);
+            return COMPETITOR_MONITOR_PANEL_ZH;
+        }
+
+        const PROJECTS_ZH_CN = {
+            mindweave: { tag: 'AI Chatbot开发', title: 'Mindweave', slides: true, github: GITHUB_MINDWEAVE },
+            workflow: {
+                tag: '提示词工程',
+                title: '长对话总结工作流优化',
+                maze: true,
+                desc: '<article class="detail-prose"><p class="detail-prose-lead detail-prose-p">针对长篇对话中「讨论过程」与「最终定论」混在一起的痛点，设计了一套基于 <strong class="text-ink font-semibold">时序索引</strong> 的自动化审计工作流。</p><details class="detail-collapse"><summary><span>索引与 Prompt 策略</span><span class="detail-collapse-icon"><i class="fas fa-chevron-down text-[10px] text-sea/50"></i></span></summary><div class="detail-collapse-body"><p class="detail-prose-p">在 PDF 转 Text 阶段嵌入 <code>[Ln]</code> 行号锚点；结合 CoT 与 Few-shot 调优，提高对无关主题与被否决方案的识别率，把多轮讨论收敛成可审计的总结报告。</p></div></details></article>',
+                image: '[Workflow Logic Diagram]',
+                github: GITHUB_WORKFLOW
+            },
+            blogwriter: {
+                tag: 'Cursor Agent Skill',
+                title: 'Blog Writer',
+                desc: '<article class="detail-prose"><p class="detail-prose-lead detail-prose-p">Blog Writer 是面向独立开发者产品的 <strong class="text-ink font-semibold">Cursor Agent Skill</strong>。在 IDE 内从 <strong class="text-ink font-semibold">README、git、CHANGELOG 与代码路径</strong> 抽取真实上下文再成稿，避免「空对空」的营销腔。</p><details class="detail-collapse"><summary><span>文章类型与写作风格</span><span class="detail-collapse-icon"><i class="fas fa-chevron-down text-[10px] text-sea/50"></i></span></summary><div class="detail-collapse-body"><p class="detail-prose-label">文章类型</p><ul class="detail-prose-list"><li><strong class="text-ink/90">announcement</strong> — 发版与功能上线</li><li><strong class="text-ink/90">stories</strong> — 采访优先：内部发现 → 采访提纲 → 成稿</li><li><strong class="text-ink/90">technical</strong> — 工程向长文</li></ul><p class="detail-prose-label">写作风格</p><div class="detail-prose-pills"><span class="detail-prose-pill">formal</span><span class="detail-prose-pill">meme</span><span class="detail-prose-pill">plain</span></div></div></details><details class="detail-collapse"><summary><span>会话 Worklog</span><span class="detail-collapse-icon"><i class="fas fa-chevron-down text-[10px] text-sea/50"></i></span></summary><div class="detail-collapse-body"><p class="detail-prose-p">每轮结束写入会话日志，下一轮优先回读，保持叙事连贯。</p><div class="detail-prose-meta"><code>worklogs/blog-writer_YYYY-MM-DD.md</code><p class="detail-prose-p mt-2.5 text-[0.8125rem] leading-relaxed text-ink/55">用户输入保留原文；Agent 侧以 <span class="text-ink/80">[HH:MM]</span> 时间戳 bullet 摘要。</p></div></div></details><details class="detail-collapse"><summary><span>交付物</span><span class="detail-collapse-icon"><i class="fas fa-chevron-down text-[10px] text-sea/50"></i></span></summary><div class="detail-collapse-body"><p class="detail-prose-p">结构化正文、可引用代码片段、SEO 元数据，以及风格匹配的封面图生成提示词。</p></div></details></article>',
+                panel: true,
+                github: GITHUB_BLOGWRITER
+            },
+            competitor: {
+                tag: 'Python · 竞品情报',
+                title: 'Competitor Monitor',
+                desc: '<article class="detail-prose"><p class="detail-prose-lead detail-prose-p"><strong class="text-ink font-semibold">Competitor Monitor</strong> 用 Python 聚合竞品在 <strong>X</strong> 与 <strong>官方博客</strong> 的公开动态，以纵向时间轴呈现功能发布节奏，便于对照 Build in Public 的宣发。</p><details class="detail-collapse"><summary><span>架构与脚本</span><span class="detail-collapse-icon"><i class="fas fa-chevron-down text-[10px] text-sea/50"></i></span></summary><div class="detail-collapse-body"><p class="detail-prose-p">配置在 <code>references/competitors.json</code>：公司名、博客 URL、官方/员工账号、是否飞书通知等。</p><p class="detail-prose-p"><code>scripts/monitor.py</code> 抓取增量；<code>scripts/dashboard.py</code> 生成纯 HTML/CSS/JS 的 Dashboard。</p></div></details><details class="detail-collapse"><summary><span>分类与展示</span><span class="detail-collapse-icon"><i class="fas fa-chevron-down text-[10px] text-sea/50"></i></span></summary><div class="detail-collapse-body"><p class="detail-prose-p">按关键词分为 <strong>功能更新 / PR 宣传 / 一般</strong>；时间轴以功能节点为主轴，相关帖文与博客卡片横向对照。可选飞书 Webhook；<code>data_cleaner.py</code> 可将员工名单转为监控 JSON。</p></div></details><details class="detail-collapse"><summary><span>环境与场景</span><span class="detail-collapse-icon"><i class="fas fa-chevron-down text-[10px] text-sea/50"></i></span></summary><div class="detail-collapse-body"><p class="detail-prose-p">浏览器侧配合 agent-browser 或 Playwright；数据落盘为 JSON。适用于产品/策略团队跟进竞品发版；也可在 OpenClaw、Cursor、Claude Code 等环境中由智能体调度。</p></div></details></article>',
+                panel: true,
+                github: GITHUB_COMPETITOR
+            }
+        };
+        const PROJECTS_EN = {
+            mindweave: { tag: 'AI chatbot development', title: 'Mindweave', slides: true, github: GITHUB_MINDWEAVE },
+            workflow: {
+                tag: 'Prompt engineering',
+                title: 'Long-dialogue summarization workflow',
+                maze: true,
+                desc: '<article class="detail-prose"><p class="detail-prose-lead detail-prose-p">In long exchanges, “what we argued” and “what we concluded” get tangled. This pipeline uses <strong class="text-ink font-semibold">time-indexed anchors</strong> to walk the transcript and produce summaries you can audit.</p><details class="detail-collapse"><summary><span>Indexing &amp; prompts</span><span class="detail-collapse-icon"><i class="fas fa-chevron-down text-[10px] text-sea/50"></i></span></summary><div class="detail-collapse-body"><p class="detail-prose-p">Stamp <code>[Ln]</code> anchors when PDFs become plain text; pair chain-of-thought and few-shot tuning to down-weight detours and discarded options, then compress many turns into one accountable report.</p></div></details></article>',
+                image: '[Workflow Logic Diagram]',
+                github: GITHUB_WORKFLOW
+            },
+            blogwriter: {
+                tag: 'Cursor Agent Skill',
+                title: 'Blog Writer',
+                desc: '<article class="detail-prose"><p class="detail-prose-lead detail-prose-p">Blog Writer is a <strong class="text-ink font-semibold">Cursor Agent Skill</strong> for shipping real prose about real code. It ingests <strong class="text-ink font-semibold">README, git history, CHANGELOG, and file paths</strong> from the IDE—so the draft cites the repo, not a press-release fantasy.</p><details class="detail-collapse"><summary><span>Modes &amp; voice</span><span class="detail-collapse-icon"><i class="fas fa-chevron-down text-[10px] text-sea/50"></i></span></summary><div class="detail-collapse-body"><p class="detail-prose-label">Article types</p><ul class="detail-prose-list"><li><strong class="text-ink/90">announcement</strong> — ship notes and feature launches</li><li><strong class="text-ink/90">stories</strong> — interview-led: insight → outline → draft</li><li><strong class="text-ink/90">technical</strong> — long-form engineering</li></ul><p class="detail-prose-label">Voice</p><div class="detail-prose-pills"><span class="detail-prose-pill">formal</span><span class="detail-prose-pill">meme</span><span class="detail-prose-pill">plain</span></div></div></details><details class="detail-collapse"><summary><span>Session worklog</span><span class="detail-collapse-icon"><i class="fas fa-chevron-down text-[10px] text-sea/50"></i></span></summary><div class="detail-collapse-body"><p class="detail-prose-p">Each pass ends with a dated entry; the following pass rereads it so the narrative stays one thread.</p><div class="detail-prose-meta"><code>worklogs/blog-writer_YYYY-MM-DD.md</code><p class="detail-prose-p mt-2.5 text-[0.8125rem] leading-relaxed text-ink/55">Your wording is preserved; the agent appends <span class="text-ink/80">[HH:MM]</span> bullet notes on its side.</p></div></div></details><details class="detail-collapse"><summary><span>What ships</span><span class="detail-collapse-icon"><i class="fas fa-chevron-down text-[10px] text-sea/50"></i></span></summary><div class="detail-collapse-body"><p class="detail-prose-p">Structured article body, quotable snippets, SEO fields, and cover-image prompts that match the tone.</p></div></details></article>',
+                panel: true,
+                github: GITHUB_BLOGWRITER
+            },
+            competitor: {
+                tag: 'Python · competitive intelligence',
+                title: 'Competitor Monitor',
+                desc: '<article class="detail-prose"><p class="detail-prose-lead detail-prose-p"><strong class="text-ink font-semibold">Competitor Monitor</strong> is a Python toolkit that ingests what rivals post on <strong>X</strong> and their <strong>official blogs</strong>, then lays releases on a vertical timeline—ideal for reading build-in-public rhythm at a glance.</p><details class="detail-collapse"><summary><span>Layout &amp; scripts</span><span class="detail-collapse-icon"><i class="fas fa-chevron-down text-[10px] text-sea/50"></i></span></summary><div class="detail-collapse-body"><p class="detail-prose-p">Define sources in <code>references/competitors.json</code>: company, blog URL, official and employee handles, Feishu notifications, and more.</p><p class="detail-prose-p"><code>scripts/monitor.py</code> pulls new items; <code>scripts/dashboard.py</code> renders a self-contained HTML/CSS/JS dashboard.</p></div></details><details class="detail-collapse"><summary><span>Sorting &amp; view</span><span class="detail-collapse-icon"><i class="fas fa-chevron-down text-[10px] text-sea/50"></i></span></summary><div class="detail-collapse-body"><p class="detail-prose-p">Labels split traffic into <strong>product changes / PR / everything else</strong>; the spine of the timeline follows feature beats, with posts and blog cards aligned beside them. Optional Feishu webhook; <code>data_cleaner.py</code> can turn a staff roster into watch lists.</p></div></details><details class="detail-collapse"><summary><span>Where it runs</span><span class="detail-collapse-icon"><i class="fas fa-chevron-down text-[10px] text-sea/50"></i></span></summary><div class="detail-collapse-body"><p class="detail-prose-p">Pairs with agent-browser or Playwright; JSON on disk for audits. Built for product and strategy teams, and easy to hand to agents inside OpenClaw, Cursor, Claude Code, and similar stacks.</p></div></details></article>',
+                panel: true,
+                github: GITHUB_COMPETITOR
+            }
+        };
+        function getProjects() {
+            if (currentLang === 'en') return PROJECTS_EN;
+            if (currentLang === 'zh-TW') {
+                var z = PROJECTS_ZH_CN;
+                return {
+                    mindweave: { tag: zhTWify(z.mindweave.tag), title: z.mindweave.title, slides: true, github: z.mindweave.github },
+                    workflow: { tag: zhTWify(z.workflow.tag), title: zhTWify(z.workflow.title), maze: true, desc: zhTWify(z.workflow.desc), image: z.workflow.image, github: z.workflow.github },
+                    blogwriter: { tag: z.blogwriter.tag, title: z.blogwriter.title, desc: zhTWify(z.blogwriter.desc), panel: true, github: z.blogwriter.github },
+                    competitor: { tag: zhTWify(z.competitor.tag), title: z.competitor.title, desc: zhTWify(z.competitor.desc), panel: true, github: z.competitor.github }
+                };
+            }
+            return PROJECTS_ZH_CN;
+        }
+
+        let currentProject = 'mindweave';
+        let mindweaveSlideIndex = 0;
+
+        function renderMindweaveSlide(index) {
+            const slides = getMindweaveSlides();
+            const slide = slides[index];
+            const wrapEl = document.getElementById('detail-image');
+            const wrapParent = document.getElementById('detail-image-wrap');
+            wrapEl.innerHTML = '';
+            wrapParent.style.aspectRatio = '2940/1660';
+
+            if (slide.type === 'stitched') {
+                wrapEl.className = 'w-full h-full flex items-center justify-center overflow-hidden';
+                const row = document.createElement('div');
+                row.className = 'flex gap-0 items-center flex-shrink-0';
+                row.style.display = 'flex';
+                const dims = [];
+                const imgs = MINDEWEAVE_STITCHED_IMGS.map((src, i) => {
+                    const part = document.createElement('div');
+                    part.className = 'flex-shrink-0 overflow-hidden bg-mist/40 transition-all duration-300 ease-out';
+                    if (slide.activeIndex >= 0 && slide.activeIndex !== i) part.classList.add('opacity-50', 'blur-[2px]');
+                    if (slide.activeIndex === i) part.classList.add('shadow-xl', 'z-10', 'relative', 'transform', 'scale-[1.02]');
+                    const img = document.createElement('img');
+                    img.src = src;
+                    img.alt = '';
+                    img.style.display = 'block';
+                    img.style.objectFit = 'contain';
+                    part.appendChild(img);
+                    row.appendChild(part);
+                    return { part, img };
+                });
+                wrapEl.appendChild(row);
+
+                let loaded = 0;
+                function applyStitchedSize() {
+                    const W1 = imgs[0].img.naturalWidth, H1 = imgs[0].img.naturalHeight;
+                    const W2 = imgs[1].img.naturalWidth, H2 = imgs[1].img.naturalHeight;
+                    const W3 = imgs[2].img.naturalWidth, H3 = imgs[2].img.naturalHeight;
+                    const totalW = W1 + W2 + W3;
+                    const maxH = Math.max(H1, H2, H3);
+                    const cw = wrapParent.clientWidth || wrapParent.offsetWidth;
+                    const ch = cw ? (wrapParent.clientHeight || wrapParent.offsetHeight || cw * 1660 / 2940) : 0;
+                    if (cw === 0 || ch === 0) {
+                        requestAnimationFrame(applyStitchedSize);
+                        return;
+                    }
+                    const s = Math.min(cw / totalW, ch / maxH);
+                    imgs[0].img.style.width = (s * W1) + 'px';
+                    imgs[0].img.style.height = (s * H1) + 'px';
+                    imgs[1].img.style.width = (s * W2) + 'px';
+                    imgs[1].img.style.height = (s * H2) + 'px';
+                    imgs[2].img.style.width = (s * W3) + 'px';
+                    imgs[2].img.style.height = (s * H3) + 'px';
+                }
+                function onOneLoaded() {
+                    loaded++;
+                    if (loaded < 3) return;
+                    applyStitchedSize();
+                }
+                imgs.forEach(({ img }) => {
+                    if (img.complete && img.naturalWidth) onOneLoaded();
+                    else img.onload = onOneLoaded;
+                });
+            } else {
+                wrapEl.className = 'w-full h-full flex items-center justify-center overflow-hidden';
+                const img = document.createElement('img');
+                img.src = slide.img;
+                img.alt = '';
+                img.className = 'w-full h-full object-contain object-top';
+                wrapEl.appendChild(img);
+            }
+
+            document.getElementById('detail-desc').innerHTML = slide.text;
+        }
+
+        function openProject(id) {
+            document.body.classList.add('detail-active');
+            document.getElementById('ailab-header').style.opacity = '0';
+            currentProject = id;
+            mindweaveSlideIndex = 0;
+            const leftCol = document.getElementById('detail-left-col');
+            const rightCol = document.getElementById('detail-right-col');
+            leftCol.classList.remove('detail-layout-workflow', 'detail-layout-mindweave', 'detail-layout-blogwriter');
+            rightCol.classList.remove('detail-layout-workflow', 'detail-layout-mindweave', 'detail-layout-blogwriter');
+            switchProject(id);
+            document.getElementById('ailab').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeProject() {
+            document.body.classList.remove('detail-active');
+            document.getElementById('ailab-header').style.opacity = '1';
+        }
+
+        function switchProject(id) {
+            currentProject = id;
+            const inner = document.getElementById('detail-content-inner');
+            const leftCol = document.getElementById('detail-left-col');
+            const rightCol = document.getElementById('detail-right-col');
+            const imageWrap = document.getElementById('detail-image-wrap');
+            const mazeWrap = document.getElementById('detail-maze-wrap');
+
+            inner.classList.add('detail-switching');
+            setTimeout(() => {
+                const p = getProjects()[id];
+                document.getElementById('detail-tag').innerText = p.tag;
+                document.getElementById('detail-title').innerText = p.title;
+                document.getElementById('detail-github').href = p.github;
+                document.getElementById('detail-github').classList.remove('hidden');
+
+                if (p.slides) {
+                    leftCol.classList.remove('detail-layout-workflow', 'detail-layout-blogwriter');
+                    leftCol.classList.add('detail-layout-mindweave');
+                    rightCol.classList.remove('detail-layout-workflow', 'detail-layout-blogwriter');
+                    rightCol.classList.add('detail-layout-mindweave');
+                    imageWrap.classList.remove('hidden', 'detail-panel-media');
+                    imageWrap.style.aspectRatio = '2940/1660';
+                    mazeWrap.classList.add('hidden');
+                    const navButtons = document.getElementById('detail-nav-buttons');
+                    navButtons.classList.remove('hidden');
+                    navButtons.classList.add('flex');
+                    mindweaveSlideIndex = Math.min(mindweaveSlideIndex, getMindweaveSlides().length - 1);
+                    renderMindweaveSlide(mindweaveSlideIndex);
+                } else if (p.maze) {
+                    leftCol.classList.remove('detail-layout-mindweave', 'detail-layout-blogwriter');
+                    leftCol.classList.add('detail-layout-workflow');
+                    rightCol.classList.remove('detail-layout-mindweave', 'detail-layout-blogwriter');
+                    rightCol.classList.add('detail-layout-workflow');
+                    imageWrap.classList.remove('detail-panel-media');
+                    imageWrap.style.aspectRatio = '';
+                    imageWrap.classList.add('hidden');
+                    mazeWrap.classList.remove('hidden');
+                    const navBtns = document.getElementById('detail-nav-buttons');
+                    navBtns.classList.add('hidden');
+                    navBtns.classList.remove('flex');
+                    document.getElementById('detail-desc').innerHTML = p.desc;
+                    document.getElementById('detail-image').innerHTML = '';
+                    buildAndRunMaze();
+                } else if (p.panel) {
+                    leftCol.classList.remove('detail-layout-mindweave', 'detail-layout-workflow');
+                    leftCol.classList.add('detail-layout-blogwriter');
+                    rightCol.classList.remove('detail-layout-mindweave', 'detail-layout-workflow');
+                    rightCol.classList.add('detail-layout-blogwriter');
+                    imageWrap.classList.remove('hidden');
+                    imageWrap.classList.add('detail-panel-media');
+                    imageWrap.style.aspectRatio = '';
+                    mazeWrap.classList.add('hidden');
+                    const navBlog = document.getElementById('detail-nav-buttons');
+                    navBlog.classList.add('hidden');
+                    navBlog.classList.remove('flex');
+                    document.getElementById('detail-desc').innerHTML = p.desc;
+                    const wrapEl = document.getElementById('detail-image');
+                    const wrapParent = document.getElementById('detail-image-wrap');
+                    wrapEl.className = 'w-full h-full flex items-center justify-center overflow-hidden';
+                    wrapEl.innerHTML = id === 'competitor' ? getCompetitorPanelHtml() : getBlogwriterPanelHtml();
+                }
+
+                document.querySelectorAll('.nav-icon').forEach(btn => {
+                    btn.classList.remove('bg-ink', 'text-white', 'shadow-lg', 'ring-1', 'ring-mist/50');
+                    btn.classList.add('text-sea/50', 'hover:bg-white', 'hover:text-ink');
+                });
+                const activeNav = document.getElementById('nav-' + id);
+                if (activeNav) {
+                    activeNav.classList.remove('text-sea/50', 'hover:bg-white', 'hover:text-ink');
+                    activeNav.classList.add('bg-ink', 'text-white', 'shadow-lg', 'ring-1', 'ring-mist/50');
+                }
+                inner.classList.remove('detail-switching');
+            }, 280);
+        }
+
+        /* 30×30 迷宫：先按 BFS 模拟一次（固定随机种子），把「访问顺序」和「解路径」固定下来，每次只重放 */
+        const N = 30;
+        const _mazePrecompute = (function () {
+            var seed = 19491001;
+            function rand() {
+                seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+                return seed / 0x7fffffff;
+            }
+            function buildMaze() {
+                var grid = Array(N).fill(null).map(function () { return Array(N).fill(1); });
+                function carve(r, c) {
+                    grid[r][c] = 0;
+                    var dirs = [[-2,0],[2,0],[0,-2],[0,2]];
+                    for (var i = 4; i > 0; i--) {
+                        var j = Math.floor(rand() * i);
+                        var t = dirs[i-1]; dirs[i-1] = dirs[j]; dirs[j] = t;
+                    }
+                    for (var d = 0; d < 4; d++) {
+                        var dr = dirs[d][0], dc = dirs[d][1];
+                        var nr = r + dr, nc = c + dc;
+                        if (nr >= 0 && nr < N && nc >= 0 && nc < N && grid[nr][nc] === 1) {
+                            grid[r + dr/2][c + dc/2] = 0;
+                            carve(nr, nc);
+                        }
+                    }
+                }
+                carve(0, 0);
+                grid[0][0] = 0;
+                if (grid[N-1][N-1] === 1) {
+                    for (var r = N-1, c = N-1; grid[r][c] === 1 && (r > 0 || c > 0);) {
+                        grid[r][c] = 0;
+                        if (r > 0) r--; else c--;
+                    }
+                }
+                grid[N-1][N-1] = 0;
+                return grid;
+            }
+            function runBFS(grid) {
+                var visitOrder = [];
+                var queue = [[0,0]];
+                var vis = { '0,0': true };
+                while (queue.length) {
+                    var cur = queue.shift();
+                    visitOrder.push(cur);
+                    var r = cur[0], c = cur[1];
+                    [[-1,0],[1,0],[0,-1],[0,1]].forEach(function (d) {
+                        var nr = r + d[0], nc = c + d[1];
+                        if (nr < 0 || nr >= N || nc < 0 || nc >= N || grid[nr][nc] === 1) return;
+                        var key = nr + ',' + nc;
+                        if (vis[key]) return;
+                        vis[key] = true;
+                        queue.push([nr, nc]);
+                    });
+                }
+                return visitOrder;
+            }
+            var grid = buildMaze();
+            return { grid: grid, visitOrder: runBFS(grid) };
+        })();
+        const FIXED_MAZE_GRID = _mazePrecompute.grid;
+        const FIXED_BFS_VISIT_ORDER = _mazePrecompute.visitOrder;
+
+        function getCell(r, c) {
+            return document.querySelector('#maze-grid .maze-cell[data-r="' + r + '"][data-c="' + c + '"]');
+        }
+
+        function buildAndRunMaze() {
+            var container = document.getElementById('maze-grid');
+            container.innerHTML = '';
+            container.style.display = 'grid';
+            container.style.gridTemplateColumns = 'repeat(' + N + ', 1fr)';
+            container.style.gridTemplateRows = 'repeat(' + N + ', 1fr)';
+            var wrap = document.getElementById('detail-maze-wrap');
+            var size = Math.min(wrap.clientWidth || 280, wrap.clientHeight || 280, 320);
+            container.style.width = size + 'px';
+            container.style.height = size + 'px';
+            for (var i = 0; i < N; i++) {
+                for (var j = 0; j < N; j++) {
+                    var cell = document.createElement('div');
+                    cell.className = 'maze-cell ' + (FIXED_MAZE_GRID[i][j] === 1 ? 'wall' : 'passage');
+                    cell.dataset.r = i;
+                    cell.dataset.c = j;
+                    container.appendChild(cell);
+                }
+            }
+            runFixedMazeAnimation();
+        }
+
+        function runFixedMazeAnimation() {
+            var step = 0;
+            function toVisited() {
+                if (step >= FIXED_BFS_VISIT_ORDER.length) return;
+                var cur = FIXED_BFS_VISIT_ORDER[step++];
+                var el = getCell(cur[0], cur[1]);
+                if (el) { el.classList.remove('passage'); el.classList.add('visited'); }
+                setTimeout(toVisited, 14);
+            }
+            toVisited();
+        }
+
+        document.getElementById('detail-prev').onclick = function () {
+            if (currentProject !== 'mindweave') return;
+            mindweaveSlideIndex = (mindweaveSlideIndex - 1 + getMindweaveSlides().length) % getMindweaveSlides().length;
+            renderMindweaveSlide(mindweaveSlideIndex);
+        };
+        document.getElementById('detail-next').onclick = function () {
+            if (currentProject !== 'mindweave') return;
+            mindweaveSlideIndex = (mindweaveSlideIndex + 1) % getMindweaveSlides().length;
+            renderMindweaveSlide(mindweaveSlideIndex);
+        };
+
+        // 平滑滚动到指定区域
+        function goToPage(index) {
+            const sections = ['hero', 'ailab', 'skills', 'projects', 'experience', 'contact'];
+            const targetId = sections[index];
+            const target = document.getElementById(targetId);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        applyI18n();
+        updateLangButtons();
+    </script>
+</body>
+</html>
